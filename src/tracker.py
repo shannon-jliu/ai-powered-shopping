@@ -9,7 +9,7 @@ from typing import List, Dict, Optional
 from dataclasses import dataclass, field
 
 
-from src.recipe_parser import get_visual_aliases
+from src.recipe_parser import COMMON_FOOD_ALIASES, canonicalize_ingredient, get_visual_aliases
 
 
 @dataclass
@@ -24,6 +24,8 @@ class ChecklistItem:
     confirmed_at: Optional[float] = None
     last_seen_at: Optional[float] = None
     aliases: List[str] = field(default_factory=list)
+    allergens: List[str] = field(default_factory=list)
+    canonical_category: Optional[str] = None
 
 
 class ChecklistTracker:
@@ -44,23 +46,35 @@ class ChecklistTracker:
                 raw = item.get("raw_text", name)
                 qty = item.get("quantity")
                 unit = item.get("unit")
+                allergens = list(item.get("allergens") or [])
+                canonical = item.get("canonical_category")
             else:
                 name = getattr(item, "name", None)
                 raw = getattr(item, "raw_text", name)
                 qty = getattr(item, "quantity", None)
                 unit = getattr(item, "unit", None)
+                allergens = list(getattr(item, "allergens", []) or [])
+                canonical = getattr(item, "canonical_category", None)
 
             if not name:
                 continue
 
             key = name.lower().strip()
+            if canonical is None:
+                if key in COMMON_FOOD_ALIASES:
+                    canonical = key
+                else:
+                    canonical, _ = canonicalize_ingredient(key)
+
             aliases = get_visual_aliases(key)
             c_item = ChecklistItem(
                 name=key,
                 raw_text=raw,
                 quantity=qty,
                 unit=unit,
-                aliases=aliases
+                aliases=aliases,
+                allergens=allergens,
+                canonical_category=canonical,
             )
             self.items[key] = c_item
             self.item_list.append(c_item)
@@ -88,7 +102,10 @@ class ChecklistTracker:
                     break
 
             if matched_alias:
-                item.consecutive_frames += 1
+                # Cap hysteresis headroom so shelf alerts clear promptly when walking away
+                item.consecutive_frames = min(
+                    self.confirmation_threshold + 1, item.consecutive_frames + 1
+                )
                 item.last_seen_at = now
                 if item.consecutive_frames >= self.confirmation_threshold:
                     if not item.in_view:
@@ -107,6 +124,7 @@ class ChecklistTracker:
         if 1 <= index_1_based <= len(self.item_list):
             item = self.item_list[index_1_based - 1]
             item.found = not item.found
+            item.confirmed_at = time.time() if item.found else None
             status = "IN CART [X]" if item.found else "UNCHECKED [ ]"
             print(f" [User Action] Item #{index_1_based} '{item.name}' set to: {status}")
             return item.name
@@ -115,9 +133,11 @@ class ChecklistTracker:
     def confirm_spotted_to_cart(self) -> List[str]:
         """Adds any item currently in view on the shelf into the cart."""
         confirmed = []
+        now = time.time()
         for item in self.item_list:
             if item.in_view and not item.found:
                 item.found = True
+                item.confirmed_at = now
                 confirmed.append(item.name)
                 print(f" >>> [CART UPDATE] '{item.name.upper()}' added to cart! <<<")
         return confirmed

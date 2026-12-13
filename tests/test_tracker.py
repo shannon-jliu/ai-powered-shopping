@@ -58,6 +58,15 @@ class TestChecklistTracker(unittest.TestCase):
         self.assertEqual(self.tracker.items["onion"].consecutive_frames, 0)
         self.assertFalse(self.tracker.items["onion"].found)
 
+    def test_shelf_alert_clears_promptly_after_long_view(self):
+        # Even after 20 consecutive detections, hysteresis cap clears in_view within 4 misses
+        for _ in range(20):
+            self.tracker.update(["onion"])
+        self.assertTrue(self.tracker.items["onion"].in_view)
+        for _ in range(4):
+            self.tracker.update([])
+        self.assertFalse(self.tracker.items["onion"].in_view)
+
 
 if __name__ == "__main__":
     unittest.main()
