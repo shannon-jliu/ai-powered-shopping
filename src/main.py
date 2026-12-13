@@ -1,19 +1,21 @@
 """
 AI-Powered Grocery Shopping Assistant
-- Recipe NLP extraction
+- Recipe NLP extraction (scaling, allergens, semantic canonicalization)
 - Open-vocabulary YOLO-World detection on Apple Silicon MPS
-- GoPro Hero 8 real-time video capture via AVFoundation
+- GoPro Hero 8 real-time video capture via AVFoundation or offline video replay
 - Temporal voting checklist state tracking
-- Live OpenCV HUD display
+- Live OpenCV HUD display, spoken audio cues, and event telemetry logging
 """
 
 import argparse
+import json
 import os
 import sys
 import time
-import subprocess
 import cv2
+import torch  # Initialize PyTorch before recipe_parser/pycrfsuite on macOS
 
+from src.audio import AudioNotifier
 from src.camera import FreshFrameGrabber, list_available_cameras
 from src.recipe_parser import parse_recipe_text, load_recipe_file
 from src.detector import YOLOWorldDetector
@@ -41,10 +43,33 @@ def parse_args():
         help="Camera device index (default: 0 for GoPro Hero 8, 1 for FaceTime HD)"
     )
     parser.add_argument(
+        "--video",
+        type=str,
+        default=None,
+        help="Optional path to a recorded video file for reproducible offline replay"
+    )
+    parser.add_argument(
         "--recipe",
         type=str,
         default=None,
         help="Path to recipe text file (default: built-in sample recipe)"
+    )
+    parser.add_argument(
+        "--servings",
+        type=float,
+        default=1.0,
+        help="Portion scale multiplier applied to ingredient quantities (default: 1.0)"
+    )
+    parser.add_argument(
+        "--allergens",
+        type=str,
+        default="",
+        help="Comma-separated allergens to flag (e.g., 'dairy,gluten,nuts')"
+    )
+    parser.add_argument(
+        "--exclude-allergens",
+        action="store_true",
+        help="Omit ingredients matching --allergens instead of flagging them"
     )
     parser.add_argument(
         "--model",
@@ -63,6 +88,24 @@ def parse_args():
         type=int,
         default=3,
         help="Consecutive frames required to confirm an ingredient (default: 3)"
+    )
+    parser.add_argument(
+        "--audio",
+        type=str,
+        choices=["speech", "chime", "mute"],
+        default="speech",
+        help="Audio feedback mode: spoken alerts + chime, chime only, or mute (default: speech)"
+    )
+    parser.add_argument(
+        "--log-events",
+        type=str,
+        default=None,
+        help="Optional JSON path to save frame-level detections and state transitions"
+    )
+    parser.add_argument(
+        "--no-display",
+        action="store_true",
+        help="Run without opening the OpenCV GUI window (for headless evaluation)"
     )
     parser.add_argument(
         "--scan",
@@ -85,28 +128,48 @@ def main():
     print("==================================================")
 
     # 2. Parse Recipe
+    user_allergens = [a.strip().lower() for a in args.allergens.split(",") if a.strip()]
     if args.recipe and os.path.exists(args.recipe):
         print(f"[Main] Loading recipe from: {args.recipe}")
-        ingredients = load_recipe_file(args.recipe)
+        ingredients = load_recipe_file(
+            args.recipe,
+            scale_factor=args.servings,
+            user_allergens=user_allergens,
+            exclude_allergens=args.exclude_allergens,
+        )
     else:
         sample_path = os.path.join(os.path.dirname(__file__), "..", "recipes", "sample_pasta.txt")
         if os.path.exists(sample_path):
             print(f"[Main] Loading sample recipe from: {sample_path}")
-            ingredients = load_recipe_file(sample_path)
+            ingredients = load_recipe_file(
+                sample_path,
+                scale_factor=args.servings,
+                user_allergens=user_allergens,
+                exclude_allergens=args.exclude_allergens,
+            )
         else:
             print("[Main] Parsing default built-in recipe...")
-            ingredients = parse_recipe_text(DEFAULT_RECIPE)
+            ingredients = parse_recipe_text(
+                DEFAULT_RECIPE,
+                scale_factor=args.servings,
+                user_allergens=user_allergens,
+                exclude_allergens=args.exclude_allergens,
+            )
 
     if not ingredients:
         print("[Error] No valid ingredients parsed. Exiting.")
         sys.exit(1)
 
-    print("\n[Main] Target Shopping Checklist:")
+    print(f"\n[Main] Target Shopping Checklist (servings scale={args.servings}x):")
     for idx, item in enumerate(ingredients, 1):
-        print(f"  {idx}. {item.name} (from: '{item.raw_text}')")
+        qty_str = f"{item.quantity or ''} {item.unit or ''}".strip()
+        allergen_note = f" [ALLERGEN: {', '.join(item.allergens)}]" if item.allergens else ""
+        qty_label = f" ({qty_str})" if qty_str else ""
+        print(f"  {idx}. {item.name}{qty_label}{allergen_note} (from: '{item.raw_text}')")
 
-    # 3. Initialize Temporal Tracker
+    # 3. Initialize Temporal Tracker & Audio Feedback
     tracker = ChecklistTracker(ingredients, confirmation_threshold=args.frames)
+    audio = AudioNotifier(mode=args.audio)
 
     # 4. Expand Visual Prompts with Food Synonyms / Packaging Aliases
     all_prompts = []
@@ -128,103 +191,162 @@ def main():
     )
     detector.set_classes(all_prompts)
 
-    # 6. Connect Camera
+    # 6. Connect Camera or Offline Video File
     try:
-        grabber = FreshFrameGrabber(device_index=args.camera, width=1920, height=1080)
+        grabber = FreshFrameGrabber(
+            device_index=args.camera,
+            width=1920,
+            height=1080,
+            video_path=args.video,
+        )
     except Exception as e:
         print(f"\n[Camera Error] {e}")
-        print("Tip: Run with '--camera 1' to try the built-in FaceTime camera.")
+        if not args.video:
+            print("Tip: Run with '--camera 1' for FaceTime camera or '--video <path>' for offline replay.")
         sys.exit(1)
 
-    print("\n[Main] Starting live shopping assistant loop.")
-    print(f"[Main] Detection Sensitivity: conf={args.conf}, confirmation={args.frames} frames")
-    print("[Main] Display window will open. Press 'q' in the window to exit.\n")
+    print("\n[Main] Starting shopping assistant loop.")
+    print(f"[Main] Sensitivity: conf={args.conf}, confirmation={args.frames} frames, audio={args.audio}")
+    if not args.no_display:
+        print("[Main] Display window will open. Press 'q' in the window to exit.\n")
 
     prev_time = time.time()
+    session_start = prev_time
     fps = 0.0
+    frame_idx = 0
+    telemetry_events = []
 
     window_name = "AI-Powered Grocery Shopping Assistant (CS 4701)"
-    cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
-    cv2.resizeWindow(window_name, 1280, 720)
+    if not args.no_display:
+        cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(window_name, 1280, 720)
 
     try:
         while True:
             ret, frame = grabber.read()
             if not ret or frame is None:
+                if grabber.is_file:
+                    print("[Main] Reached end of video stream.")
+                    break
                 time.sleep(0.01)
                 continue
 
-            # Calculate smoothed FPS
+            frame_idx += 1
             curr_time = time.time()
             instant_fps = 1.0 / max(curr_time - prev_time, 1e-5)
-            fps = 0.85 * fps + 0.15 * instant_fps
+            fps = instant_fps if frame_idx == 1 else (0.85 * fps + 0.15 * instant_fps)
             prev_time = curr_time
 
             # Run open-vocabulary detection
             detections = detector.detect(frame)
             if detections:
                 summary_str = ", ".join([f"{d['name']} ({d['confidence']:.2f})" for d in detections])
-                print(f"[Vision] Detected: {summary_str}", flush=True)
+                print(f"[Vision] Frame {frame_idx}: {summary_str}", flush=True)
 
             detected_names = [d["name"] for d in detections]
 
             # Update temporal voting state & shelf alerts
             newly_spotted = tracker.update(detected_names)
-            if newly_spotted:
-                # Trigger pleasant macOS system audio alert in background
-                try:
-                    subprocess.Popen(
-                        ["afplay", "/System/Library/Sounds/Tink.aiff"],
-                        stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL
-                    )
-                except Exception:
-                    pass
+            for spotted_name in newly_spotted:
+                spotted_item = tracker.items.get(spotted_name)
+                matched_allergens = spotted_item.allergens if (spotted_item and user_allergens) else []
+                audio.alert_spotted(spotted_name, allergens=matched_allergens)
 
-            # Draw HUD overlay
-            display_frame = draw_hud(
-                frame=frame,
-                detections=detections,
-                tracker=tracker,
-                fps=fps,
-                confirmation_threshold=args.frames
-            )
+            confirmed_this_frame = []
+            if not args.no_display:
+                display_frame = draw_hud(
+                    frame=frame,
+                    detections=detections,
+                    tracker=tracker,
+                    fps=fps,
+                    confirmation_threshold=args.frames
+                )
+                cv2.imshow(window_name, display_frame)
 
-            # Show interactive window
-            cv2.imshow(window_name, display_frame)
-
-            key = cv2.waitKey(1) & 0xFF
-            if key == ord('q') or key == 27:  # 'q' or ESC
-                print("[Main] User requested exit.")
-                break
-            elif ord('1') <= key <= ord('9'):
-                item_idx = key - ord('0')
-                toggled = tracker.toggle_item(item_idx)
-            elif key == ord(' ') or key == ord('c'):
-                # Add currently spotted shelf items to cart
-                confirmed = tracker.confirm_spotted_to_cart()
-                if confirmed:
-                    try:
-                        subprocess.Popen(
-                            ["afplay", "/System/Library/Sounds/Ping.aiff"],
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL
+                key = cv2.waitKey(1) & 0xFF
+                if key == ord('q') or key == 27:  # 'q' or ESC
+                    print("[Main] User requested exit.")
+                    break
+                elif ord('1') <= key <= ord('9'):
+                    item_idx = key - ord('0')
+                    tracker.toggle_item(item_idx)
+                elif key == ord(' ') or key == ord('c'):
+                    confirmed_this_frame = tracker.confirm_spotted_to_cart()
+                    if confirmed_this_frame:
+                        audio.confirm_cart(
+                            confirmed_this_frame,
+                            remaining=tracker.get_summary()["remaining"],
                         )
-                    except Exception:
-                        pass
+
+            if args.log_events and (detections or newly_spotted or confirmed_this_frame):
+                video_ts = (
+                    (frame_idx / grabber.source_fps)
+                    if grabber.is_file and grabber.source_fps > 0
+                    else (curr_time - session_start)
+                )
+                telemetry_events.append({
+                    "frame": frame_idx,
+                    "timestamp_sec": round(video_ts, 3),
+                    "fps": round(fps, 2),
+                    "detections": [
+                        {"name": d["name"], "confidence": round(d["confidence"], 4)}
+                        for d in detections
+                    ],
+                    "newly_spotted": newly_spotted,
+                    "confirmed": confirmed_this_frame,
+                })
 
     except KeyboardInterrupt:
         print("\n[Main] Interrupted by user.")
 
     finally:
         grabber.release()
-        cv2.destroyAllWindows()
+        if not args.no_display:
+            cv2.destroyAllWindows()
+
+        summary = tracker.get_summary()
+        elapsed = max(time.time() - session_start, 1e-5)
+        avg_fps = frame_idx / elapsed
+
+        if args.log_events:
+            log_dir = os.path.dirname(args.log_events)
+            if log_dir:
+                os.makedirs(log_dir, exist_ok=True)
+            payload = {
+                "config": {
+                    "source": args.video if args.video else f"camera:{args.camera}",
+                    "model": args.model,
+                    "conf": args.conf,
+                    "confirmation_frames": args.frames,
+                    "servings": args.servings,
+                    "user_allergens": user_allergens,
+                },
+                "frames_processed": frame_idx,
+                "elapsed_sec": round(elapsed, 3),
+                "avg_fps": round(avg_fps, 2),
+                "summary": summary,
+                "items": [
+                    {
+                        "name": item.name,
+                        "quantity": item.quantity,
+                        "unit": item.unit,
+                        "allergens": item.allergens,
+                        "in_view": item.in_view,
+                        "found": item.found,
+                    }
+                    for item in tracker.get_items()
+                ],
+                "events": telemetry_events,
+            }
+            with open(args.log_events, "w", encoding="utf-8") as f:
+                json.dump(payload, f, indent=2)
+            print(f"[Main] Saved telemetry log to: {args.log_events}")
 
         # Print final shopping session report
-        summary = tracker.get_summary()
         print("\n==================================================")
         print("           Shopping Session Summary               ")
         print("==================================================")
+        print(f"Frames Processed:  {frame_idx} ({avg_fps:.1f} FPS avg)")
         print(f"Total Ingredients: {summary['total']}")
         print(f"Found / In Cart:   {summary['found']}")
         print(f"Remaining:         {summary['remaining']}")

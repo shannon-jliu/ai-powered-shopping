@@ -1,48 +1,70 @@
 """
 Camera Abstraction Module
-Handles real-time video capture from GoPro Hero 8 (via GoPro Webcam virtual device)
-or built-in FaceTime HD camera using macOS AVFoundation.
+Handles real-time video capture from GoPro Hero 8 (via GoPro Webcam virtual device),
+built-in FaceTime HD camera using macOS AVFoundation, or offline video replay.
 """
 
+import os
+from typing import Any, Optional, Tuple
 import cv2
-from typing import Optional, Tuple
 
 
 class FreshFrameGrabber:
     """
-    Direct, low-latency camera stream wrapper for macOS AVFoundation.
-    Avoids multi-threaded CoreMediaIO/Metal race conditions that cause
-    SIGSEGV segmentation faults on Apple Silicon.
+    Direct, low-latency camera or video-file stream wrapper.
+    Uses synchronous macOS AVFoundation reads for live cameras to avoid multi-threaded
+    CoreMediaIO/Metal SIGSEGV crashes on Apple Silicon.
     """
 
-    def __init__(self, device_index: int = 0, width: int = 1920, height: int = 1080):
+    def __init__(
+        self,
+        device_index: int = 0,
+        width: int = 1920,
+        height: int = 1080,
+        video_path: Optional[str] = None,
+    ):
         self.device_index = device_index
+        self.video_path = video_path
+        self.is_file = video_path is not None
         self.target_width = width
         self.target_height = height
 
-        print(f"[Camera] Opening video device index {device_index} (AVFoundation)...")
-        self.cap = cv2.VideoCapture(device_index, cv2.CAP_AVFOUNDATION)
-        if not self.cap.isOpened():
-            raise RuntimeError(
-                f"Failed to open camera device index {device_index}. "
-                "Ensure the GoPro Webcam app is running or camera permissions are granted."
-            )
+        if self.is_file:
+            if not os.path.exists(video_path):
+                raise FileNotFoundError(f"Video file not found: {video_path}")
+            print(f"[Camera] Opening offline video file: {video_path}")
+            self.cap = cv2.VideoCapture(video_path)
+            if not self.cap.isOpened():
+                raise RuntimeError(f"Failed to open video file: {video_path}")
+        else:
+            print(f"[Camera] Opening video device index {device_index} (AVFoundation)...")
+            self.cap = cv2.VideoCapture(device_index, cv2.CAP_AVFOUNDATION)
+            if not self.cap.isOpened():
+                raise RuntimeError(
+                    f"Failed to open camera device index {device_index}. "
+                    "Ensure the GoPro Webcam app is running or camera permissions are granted."
+                )
 
-        # Configure target resolution & minimal buffer size
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
-        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+            # Configure target resolution & minimal buffer size for live capture
+            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+            self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
-        # Warmup capture session
-        for _ in range(3):
-            self.cap.read()
+            # Warmup capture session
+            for _ in range(3):
+                self.cap.read()
 
-        actual_w = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        actual_h = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        print(f"[Camera] Connected! Resolution: {actual_w}x{actual_h}")
+        self.actual_width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+        self.actual_height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        self.source_fps = float(self.cap.get(cv2.CAP_PROP_FPS) or 30.0)
+        self.total_frames = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)) if self.is_file else -1
+        print(
+            f"[Camera] Connected! Resolution: {self.actual_width}x{self.actual_height} "
+            f"@ {self.source_fps:.1f} FPS"
+        )
 
-    def read(self) -> Tuple[bool, Optional[any]]:
-        """Reads the latest frame from the video stream."""
+    def read(self) -> Tuple[bool, Optional[Any]]:
+        """Reads the next frame from the live camera or offline video stream."""
         if not self.cap.isOpened():
             return False, None
         return self.cap.read()

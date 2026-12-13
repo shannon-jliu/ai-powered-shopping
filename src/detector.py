@@ -75,12 +75,14 @@ class YOLOWorldDetector:
         if frame is None or len(self.current_classes) == 0:
             return []
 
-        # Predict with letterboxing to self.imgsz
+        # Predict with letterboxing to self.imgsz and class-agnostic NMS to suppress duplicate alias boxes
         results = self.model.predict(
             source=frame,
             imgsz=self.imgsz,
             device=self.device,
             conf=self.conf_threshold,
+            iou=0.5,
+            agnostic_nms=True,
             verbose=False
         )
 

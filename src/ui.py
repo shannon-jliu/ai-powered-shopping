@@ -10,6 +10,19 @@ from typing import List, Dict
 from src.tracker import ChecklistTracker, ChecklistItem
 
 
+def _draw_translucent_panel(frame: np.ndarray, x1: int, y1: int, x2: int, y2: int, alpha: float = 0.78):
+    """Blends a semi-transparent dark panel over a clamped frame ROI without copying the full frame."""
+    h, w = frame.shape[:2]
+    rx1, ry1 = max(0, x1), max(0, y1)
+    rx2, ry2 = min(w, x2), min(h, y2)
+    if rx2 <= rx1 or ry2 <= ry1:
+        return
+    roi = frame[ry1:ry2, rx1:rx2]
+    dark = np.full_like(roi, (25, 25, 25))
+    cv2.addWeighted(dark, alpha, roi, 1.0 - alpha, 0, dst=roi)
+    cv2.rectangle(frame, (rx1, ry1), (rx2 - 1, ry2 - 1), (80, 80, 80), 1)
+
+
 def draw_hud(
     frame: np.ndarray,
     detections: List[Dict],
@@ -68,7 +81,7 @@ def draw_hud(
     # 2. Draw Top Shelf Alert Banner if an item is spotted
     spotted_items = [item for item in items if item.in_view and not item.found]
     if spotted_items:
-        banner_text = f"⚡ SPOTTED: {spotted_items[0].name.upper()}! Press SPACE or #{items.index(spotted_items[0])+1} to add to cart"
+        banner_text = f"SPOTTED: {spotted_items[0].name.upper()}! Press SPACE or #{items.index(spotted_items[0])+1} to add to cart"
         (bw, bh), _ = cv2.getTextSize(banner_text, cv2.FONT_HERSHEY_SIMPLEX, 0.65, 2)
         bx = (w - bw) // 2
         by = 35
@@ -79,14 +92,9 @@ def draw_hud(
                     cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 0, 0), 2)
 
     # 3. Draw Semi-Transparent Sidebar for Checklist HUD
-    sidebar_w = 430
+    sidebar_w = min(490, max(300, w - 30))
     sidebar_h = min(h - 20, 110 + 42 * len(items))
-    
-    overlay = frame.copy()
-    cv2.rectangle(overlay, (15, 15), (15 + sidebar_w, 15 + sidebar_h), (25, 25, 25), -1)
-    alpha = 0.78
-    cv2.addWeighted(overlay, alpha, frame, 1 - alpha, 0, frame)
-    cv2.rectangle(frame, (15, 15), (15 + sidebar_w, 15 + sidebar_h), (80, 80, 80), 1)
+    _draw_translucent_panel(frame, 15, 15, 15 + sidebar_w, 15 + sidebar_h, alpha=0.78)
 
     # Title & Stats
     cv2.putText(frame, "AI GROCERY ASSISTANT", (30, 48),
@@ -105,21 +113,27 @@ def draw_hud(
             text_color = (180, 255, 180)
             status_suffix = " (In Cart)"
         elif item.in_view:
-            box_sym = f"[{idx}] [⚡]"
+            box_sym = f"[{idx}] [!]"
             sym_color = (0, 215, 255)       # Gold
             text_color = (100, 230, 255)
-            status_suffix = " [SPOTTED!]"
+            status_suffix = " [SPOTTED]"
         else:
             box_sym = f"[{idx}] [ ]"
             sym_color = (150, 150, 150)
             text_color = (220, 220, 220)
             status_suffix = ""
 
-        display_name = item.name[:22]
+        qty_prefix = f"{item.quantity} " if getattr(item, "quantity", None) else ""
+        allergen_list = getattr(item, "allergens", []) or []
+        allergen_tag = f" [!{','.join(allergen_list)}]" if allergen_list else ""
+        if allergen_list and not item.found:
+            text_color = (80, 160, 255)     # Warm orange warning in BGR
+
+        display_name = f"{qty_prefix}{item.name}"[:24]
         cv2.putText(frame, box_sym, (30, y_cursor),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.55, sym_color, 2)
-        cv2.putText(frame, f"  {display_name}{status_suffix}", (88, y_cursor),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, text_color, 1)
+        cv2.putText(frame, f"{display_name}{allergen_tag}{status_suffix}", (112, y_cursor),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.52, text_color, 1)
         y_cursor += 36
 
     # 4. Top-Right Telemetry & FPS Pill
@@ -127,11 +141,7 @@ def draw_hud(
     telemetry_h = 42
     tx = w - telemetry_w - 15
     ty = 15
-
-    overlay2 = frame.copy()
-    cv2.rectangle(overlay2, (tx, ty), (tx + telemetry_w, ty + telemetry_h), (25, 25, 25), -1)
-    cv2.addWeighted(overlay2, alpha, frame, 1 - alpha, 0, frame)
-    cv2.rectangle(frame, (tx, ty), (tx + telemetry_w, ty + telemetry_h), (80, 80, 80), 1)
+    _draw_translucent_panel(frame, tx, ty, tx + telemetry_w, ty + telemetry_h, alpha=0.78)
 
     fps_color = (0, 255, 0) if fps >= 20.0 else (0, 180, 255)
     cv2.putText(frame, f"FPS: {fps:.1f} (M3 MPS)", (tx + 12, ty + 28),
