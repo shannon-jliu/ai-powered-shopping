@@ -1,0 +1,152 @@
+[
+  {
+    "recipe_term": "tomatoes",
+    "store_term": "roma tomatoes",
+    "is_match": true
+  },
+  {
+    "recipe_term": "crushed tomatoes",
+    "store_term": "canned crushed tomatoes",
+    "is_match": true
+  },
+  {
+    "recipe_term": "green onion",
+    "store_term": "scallions",
+    "is_match": true
+  },
+  {
+    "recipe_term": "yellow onion",
+    "store_term": "onion",
+    "is_match": true
+  },
+  {
+    "recipe_term": "red onion",
+    "store_term": "purple onion",
+    "is_match": true
+  },
+  {
+    "recipe_term": "garlic",
+    "store_term": "fresh garlic cloves",
+    "is_match": true
+  },
+  {
+    "recipe_term": "mozzarella cheese",
+    "store_term": "shredded mozzarella",
+    "is_match": true
+  },
+  {
+    "recipe_term": "spaghetti",
+    "store_term": "spaghetti pasta box",
+    "is_match": true
+  },
+  {
+    "recipe_term": "fresh basil",
+    "store_term": "basil leaves",
+    "is_match": true
+  },
+  {
+    "recipe_term": "chickpeas",
+    "store_term": "garbanzo beans",
+    "is_match": true
+  },
+  {
+    "recipe_term": "heavy cream",
+    "store_term": "heavy whipping cream",
+    "is_match": true
+  },
+  {
+    "recipe_term": "cilantro",
+    "store_term": "fresh coriander leaves",
+    "is_match": true
+  },
+  {
+    "recipe_term": "ground beef",
+    "store_term": "minced beef",
+    "is_match": true
+  },
+  {
+    "recipe_term": "bell pepper",
+    "store_term": "red bell pepper",
+    "is_match": true
+  },
+  {
+    "recipe_term": "olive oil",
+    "store_term": "extra virgin olive oil",
+    "is_match": true
+  },
+  {
+    "recipe_term": "all-purpose flour",
+    "store_term": "white wheat flour",
+    "is_match": true
+  },
+  {
+    "recipe_term": "tomatoes",
+    "store_term": "red onion",
+    "is_match": false
+  },
+  {
+    "recipe_term": "garlic",
+    "store_term": "spaghetti noodles",
+    "is_match": false
+  },
+  {
+    "recipe_term": "olive oil",
+    "store_term": "fresh basil",
+    "is_match": false
+  },
+  {
+    "recipe_term": "milk",
+    "store_term": "almond milk",
+    "is_match": false
+  },
+  {
+    "recipe_term": "butter",
+    "store_term": "peanut butter",
+    "is_match": false
+  },
+  {
+    "recipe_term": "chicken breast",
+    "store_term": "ground beef",
+    "is_match": false
+  },
+  {
+    "recipe_term": "carrot",
+    "store_term": "potato",
+    "is_match": false
+  },
+  {
+    "recipe_term": "mozzarella cheese",
+    "store_term": "canned crushed tomatoes",
+    "is_match": false
+  },
+  {
+    "recipe_term": "sugar",
+    "store_term": "salt",
+    "is_match": false
+  },
+  {
+    "recipe_term": "rice",
+    "store_term": "spaghetti",
+    "is_match": false
+  },
+  {
+    "recipe_term": "lemon",
+    "store_term": "orange juice",
+    "is_match": false
+  },
+  {
+    "recipe_term": "eggs",
+    "store_term": "eggplant",
+    "is_match": false
+  },
+  {
+    "recipe_term": "milk",
+    "store_term": "coconut cream",
+    "is_match": false
+  },
+  {
+    "recipe_term": "shrimp",
+    "store_term": "tofu",
+    "is_match": false
+  }
+]

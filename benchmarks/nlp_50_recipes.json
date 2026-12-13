@@ -1,0 +1,3947 @@
+[
+  {
+    "index": 1,
+    "id": "52837",
+    "title": "Pilchard puttanesca",
+    "category": "Pasta",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/01_pilchard_puttanesca.txt",
+    "ingredients": [
+      {
+        "raw_line": "300g Spaghetti",
+        "expected_name": "spaghetti",
+        "expected_measure": "300g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "1 tbls Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 finely chopped Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 cloves minced Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "2 cloves minced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Red Chilli",
+        "expected_name": "red chilli",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbls Tomato Puree",
+        "expected_name": "tomato puree",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "425g Pilchards",
+        "expected_name": "pilchards",
+        "expected_measure": "425g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "70g Black Olives",
+        "expected_name": "black olives",
+        "expected_measure": "70g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Shaved Parmesan",
+        "expected_name": "parmesan",
+        "expected_measure": "Shaved",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "id": "52838",
+    "title": "Venetian Duck Ragu",
+    "category": "Pasta",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/02_venetian_duck_ragu.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 tbls Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Duck Legs",
+        "expected_name": "duck legs",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 finely chopped Onions",
+        "expected_name": "onions",
+        "expected_measure": "2 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 cloves minced Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "2 cloves minced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp ground Cinnamon",
+        "expected_name": "cinnamon",
+        "expected_measure": "2 tsp ground",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Plain Flour",
+        "expected_name": "plain flour",
+        "expected_measure": "2 tsp",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "250ml Red Wine",
+        "expected_name": "red wine",
+        "expected_measure": "250ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "800g Chopped Tomatoes",
+        "expected_name": "chopped tomatoes",
+        "expected_measure": "800g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Chicken Stock Cube",
+        "expected_name": "chicken stock cube",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 sprigs Rosemary",
+        "expected_name": "rosemary",
+        "expected_measure": "3 sprigs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 Bay Leaves",
+        "expected_name": "bay leaves",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Sugar",
+        "expected_name": "sugar",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbs Milk",
+        "expected_name": "milk",
+        "expected_measure": "2 tbs",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "600g Paccheri Pasta",
+        "expected_name": "paccheri pasta",
+        "expected_measure": "600g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "Grated Parmesan Cheese",
+        "expected_name": "parmesan cheese",
+        "expected_measure": "Grated",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "id": "52839",
+    "title": "Chilli prawn linguine",
+    "category": "Pasta",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/03_chilli_prawn_linguine.txt",
+    "ingredients": [
+      {
+        "raw_line": "280g Linguine Pasta",
+        "expected_name": "linguine pasta",
+        "expected_measure": "280g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "200g Sugar Snap Peas",
+        "expected_name": "sugar snap peas",
+        "expected_measure": "200g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 cloves chopped Garlic Clove",
+        "expected_name": "garlic clove",
+        "expected_measure": "2 cloves chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Red Chilli",
+        "expected_name": "red chilli",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "24 Skinned King Prawns",
+        "expected_name": "king prawns",
+        "expected_measure": "24 Skinned",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "12 Cherry Tomatoes",
+        "expected_name": "cherry tomatoes",
+        "expected_measure": "12",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Handful Basil Leaves",
+        "expected_name": "basil leaves",
+        "expected_measure": "Handful",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Leaves Lettuce",
+        "expected_name": "lettuce",
+        "expected_measure": "Leaves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "to serve Bread",
+        "expected_name": "bread",
+        "expected_measure": "to serve",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "2 tbsp Fromage Frais",
+        "expected_name": "fromage frais",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Grated Zest of 2 Lime",
+        "expected_name": "lime",
+        "expected_measure": "Grated Zest of 2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Caster Sugar",
+        "expected_name": "caster sugar",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "id": "52982",
+    "title": "Spaghetti alla Carbonara",
+    "category": "Pasta",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/04_spaghetti_alla_carbonara.txt",
+    "ingredients": [
+      {
+        "raw_line": "320g Spaghetti",
+        "expected_name": "spaghetti",
+        "expected_measure": "320g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "6 Egg Yolks",
+        "expected_name": "egg yolks",
+        "expected_measure": "6",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "As required Salt",
+        "expected_name": "salt",
+        "expected_measure": "As required",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g Bacon",
+        "expected_name": "bacon",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "50g Pecorino",
+        "expected_name": "pecorino",
+        "expected_measure": "50g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "As required Black Pepper",
+        "expected_name": "black pepper",
+        "expected_measure": "As required",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "id": "53093",
+    "title": "Syrian Spaghetti",
+    "category": "Pasta",
+    "area": "Syrian",
+    "txt_file": "benchmarks/recipes_50/05_syrian_spaghetti.txt",
+    "ingredients": [
+      {
+        "raw_line": "16 ounces Spaghetti",
+        "expected_name": "spaghetti",
+        "expected_measure": "16 ounces",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "8 ounces Tomato Sauce",
+        "expected_name": "tomato sauce",
+        "expected_measure": "8 ounces",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "6 oz Tomato Puree",
+        "expected_name": "tomato puree",
+        "expected_measure": "6 oz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 teaspoon Cinnamon",
+        "expected_name": "cinnamon",
+        "expected_measure": "1 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/4 cup Vegetable Oil",
+        "expected_name": "vegetable oil",
+        "expected_measure": "1/4 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dash Salt",
+        "expected_name": "salt",
+        "expected_measure": "Dash",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dash Pepper",
+        "expected_name": "pepper",
+        "expected_measure": "Dash",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "id": "52771",
+    "title": "Spicy Arrabiata Penne",
+    "category": "Vegetarian",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/06_spicy_arrabiata_penne.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 pound penne rigate",
+        "expected_name": "penne rigate",
+        "expected_measure": "1 pound",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "1/4 cup olive oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1/4 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cloves garlic",
+        "expected_name": "garlic",
+        "expected_measure": "3 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tin chopped tomatoes",
+        "expected_name": "chopped tomatoes",
+        "expected_measure": "1 tin",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 teaspoon red chilli flakes",
+        "expected_name": "red chilli flakes",
+        "expected_measure": "1/2 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 teaspoon italian seasoning",
+        "expected_name": "italian seasoning",
+        "expected_measure": "1/2 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "6 leaves basil",
+        "expected_name": "basil",
+        "expected_measure": "6 leaves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "sprinkling Parmigiano-Reggiano",
+        "expected_name": "parmigiano-reggiano",
+        "expected_measure": "sprinkling",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "id": "52784",
+    "title": "Smoky Lentil Chili with Squash",
+    "category": "Vegetarian",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/07_smoky_lentil_chili_with_squash.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 tbls Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Onion",
+        "expected_name": "onion",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 chopped Leek",
+        "expected_name": "leek",
+        "expected_measure": "1 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cloves Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "3 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 tsp ground Cumin",
+        "expected_name": "cumin",
+        "expected_measure": "4 tsp ground",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp ground Coriander",
+        "expected_name": "coriander",
+        "expected_measure": "2 tsp ground",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Smoked Paprika",
+        "expected_name": "smoked paprika",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 tsp Cinnamon",
+        "expected_name": "cinnamon",
+        "expected_measure": "1/2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Chili Powder",
+        "expected_name": "chili powder",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Cocoa",
+        "expected_name": "cocoa",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 tsp Dried Oregano",
+        "expected_name": "dried oregano",
+        "expected_measure": "1/2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 can Diced Tomatoes",
+        "expected_name": "diced tomatoes",
+        "expected_measure": "1 can",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cups Water",
+        "expected_name": "water",
+        "expected_measure": "3 cups",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 chopped Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "3 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 1/2 cups Brown Lentils",
+        "expected_name": "brown lentils",
+        "expected_measure": "1 1/2 cups",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Sea Salt",
+        "expected_name": "sea salt",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Small Squash",
+        "expected_name": "squash",
+        "expected_measure": "1 Small",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Cup Cashews",
+        "expected_name": "cashews",
+        "expected_measure": "1 Cup",
+        "expected_allergens": [
+          "nuts"
+        ]
+      },
+      {
+        "raw_line": "1 tsp Apple Cider Vinegar",
+        "expected_name": "apple cider vinegar",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "id": "52797",
+    "title": "Spicy North African Potato Salad",
+    "category": "Vegetarian",
+    "area": "Moroccan",
+    "txt_file": "benchmarks/recipes_50/08_spicy_north_african_potato_salad.txt",
+    "ingredients": [
+      {
+        "raw_line": "650g/1lb 8 oz Small Potatoes",
+        "expected_name": "small potatoes",
+        "expected_measure": "650g/1lb 8 oz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Harissa Spice",
+        "expected_name": "harissa spice",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp olive oil",
+        "expected_name": "olive oil",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "juice of half Lemon",
+        "expected_name": "lemon",
+        "expected_measure": "juice of half",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Spring onions",
+        "expected_name": "spring onions",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g/6oz Rocket",
+        "expected_name": "rocket",
+        "expected_measure": "150g/6oz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "80g/3oz Feta",
+        "expected_name": "feta",
+        "expected_measure": "80g/3oz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "20 chopped Mint",
+        "expected_name": "mint",
+        "expected_measure": "20 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tablespoons Pine nuts",
+        "expected_name": "pine nuts",
+        "expected_measure": "2 tablespoons",
+        "expected_allergens": [
+          "nuts"
+        ]
+      },
+      {
+        "raw_line": "Pinch Salt",
+        "expected_name": "salt",
+        "expected_measure": "Pinch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Pinch Pepper",
+        "expected_name": "pepper",
+        "expected_measure": "Pinch",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "id": "52807",
+    "title": "Baingan Bharta",
+    "category": "Vegetarian",
+    "area": "India",
+    "txt_file": "benchmarks/recipes_50/09_baingan_bharta.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 large Aubergine",
+        "expected_name": "aubergine",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bd cup Onion",
+        "expected_name": "onion",
+        "expected_measure": "\u00bd cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cup Tomatoes",
+        "expected_name": "tomatoes",
+        "expected_measure": "1 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "6 cloves Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "6 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Green Chilli",
+        "expected_name": "green chilli",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc teaspoon Red Chilli Powder",
+        "expected_name": "red chilli powder",
+        "expected_measure": "\u00bc teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1.5 tablespoon Oil",
+        "expected_name": "oil",
+        "expected_measure": "1.5 tablespoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tablespoon chopped Coriander Leaves",
+        "expected_name": "coriander leaves",
+        "expected_measure": "1 tablespoon chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "as required salt",
+        "expected_name": "salt",
+        "expected_measure": "as required",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "id": "52817",
+    "title": "Stovetop Eggplant With Harissa, Chickpeas, and Cumin Yogurt",
+    "category": "Vegetarian",
+    "area": "United States",
+    "txt_file": "benchmarks/recipes_50/10_stovetop_eggplant_with_harissa__chi.txt",
+    "ingredients": [
+      {
+        "raw_line": "4 tablespoons Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "4 tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "6 small Egg Plants",
+        "expected_name": "egg plants",
+        "expected_measure": "6 small",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "\u00bd tablespoon Harissa Spice",
+        "expected_name": "harissa spice",
+        "expected_measure": "\u00bd tablespoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 can Chickpeas",
+        "expected_name": "chickpeas",
+        "expected_measure": "1 can",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 cups halved Cherry Tomatoes",
+        "expected_name": "cherry tomatoes",
+        "expected_measure": "2 cups halved",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 1/2 cups Greek yogurt",
+        "expected_name": "greek yogurt",
+        "expected_measure": "1 1/2 cups",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 tablespoon Ground cumin",
+        "expected_name": "ground cumin",
+        "expected_measure": "1 tablespoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bd cup Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "\u00bd cup",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "id": "52849",
+    "title": "Spinach & Ricotta Cannelloni",
+    "category": "Vegetarian",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/11_spinach___ricotta_cannelloni.txt",
+    "ingredients": [
+      {
+        "raw_line": "3 tbsp Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "3 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "8 cloves chopped Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "8 cloves chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tbsp Caster Sugar",
+        "expected_name": "caster sugar",
+        "expected_measure": "3 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Red Wine Vinegar",
+        "expected_name": "red wine vinegar",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 400g Cans Chopped Tomatoes",
+        "expected_name": "chopped tomatoes",
+        "expected_measure": "3 400g Cans",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Bunch Basil Leaves",
+        "expected_name": "basil leaves",
+        "expected_measure": "Bunch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tubs Mascarpone",
+        "expected_name": "mascarpone",
+        "expected_measure": "2 tubs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tbsp Milk",
+        "expected_name": "milk",
+        "expected_measure": "3 tbsp",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "85g Parmesan",
+        "expected_name": "parmesan",
+        "expected_measure": "85g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "2 sliced Mozzarella",
+        "expected_name": "mozzarella",
+        "expected_measure": "2 sliced",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1kg Spinach",
+        "expected_name": "spinach",
+        "expected_measure": "1kg",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tubs Ricotta",
+        "expected_name": "ricotta",
+        "expected_measure": "3 tubs",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "pinch Nutmeg",
+        "expected_name": "nutmeg",
+        "expected_measure": "pinch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g Cannellini Beans",
+        "expected_name": "cannellini beans",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "id": "52772",
+    "title": "Teriyaki Chicken Casserole",
+    "category": "Chicken",
+    "area": "Japanese",
+    "txt_file": "benchmarks/recipes_50/12_teriyaki_chicken_casserole.txt",
+    "ingredients": [
+      {
+        "raw_line": "3/4 cup soy sauce",
+        "expected_name": "soy sauce",
+        "expected_measure": "3/4 cup",
+        "expected_allergens": [
+          "gluten",
+          "soy"
+        ]
+      },
+      {
+        "raw_line": "1/2 cup water",
+        "expected_name": "water",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/4 cup brown sugar",
+        "expected_name": "brown sugar",
+        "expected_measure": "1/4 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 teaspoon ground ginger",
+        "expected_name": "ground ginger",
+        "expected_measure": "1/2 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 teaspoon minced garlic",
+        "expected_name": "minced garlic",
+        "expected_measure": "1/2 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Tablespoons cornstarch",
+        "expected_name": "cornstarch",
+        "expected_measure": "4 Tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 chicken breasts",
+        "expected_name": "chicken breasts",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 (12 oz.) stir-fry vegetables",
+        "expected_name": "stir-fry vegetables",
+        "expected_measure": "1 (12 oz.)",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cups brown rice",
+        "expected_name": "brown rice",
+        "expected_measure": "3 cups",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "id": "52774",
+    "title": "Pad See Ew",
+    "category": "Chicken",
+    "area": "Thai",
+    "txt_file": "benchmarks/recipes_50/13_pad_see_ew.txt",
+    "ingredients": [
+      {
+        "raw_line": "6oz/180g rice stick noodles",
+        "expected_name": "rice stick noodles",
+        "expected_measure": "6oz/180g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "2 tbsp dark soy sauce",
+        "expected_name": "dark soy sauce",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": [
+          "gluten",
+          "soy"
+        ]
+      },
+      {
+        "raw_line": "2 tbsp oyster sauce",
+        "expected_name": "oyster sauce",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": [
+          "shellfish"
+        ]
+      },
+      {
+        "raw_line": "2 tsp soy sauce",
+        "expected_name": "soy sauce",
+        "expected_measure": "2 tsp",
+        "expected_allergens": [
+          "gluten",
+          "soy"
+        ]
+      },
+      {
+        "raw_line": "2 tsp white vinegar",
+        "expected_name": "white vinegar",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp sugar",
+        "expected_name": "sugar",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbsp water",
+        "expected_name": "water",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbsp peanut oil",
+        "expected_name": "peanut oil",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": [
+          "peanuts"
+        ]
+      },
+      {
+        "raw_line": "2 cloves garlic",
+        "expected_name": "garlic",
+        "expected_measure": "2 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cup Chicken",
+        "expected_name": "chicken",
+        "expected_measure": "1 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Egg",
+        "expected_name": "egg",
+        "expected_measure": "1",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "4 cups Chinese broccoli",
+        "expected_name": "chinese broccoli",
+        "expected_measure": "4 cups",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "id": "52780",
+    "title": "Potato Gratin with Chicken",
+    "category": "Chicken",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/14_potato_gratin_with_chicken.txt",
+    "ingredients": [
+      {
+        "raw_line": "800g Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "800g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Onions",
+        "expected_name": "onions",
+        "expected_measure": "3",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100ml Chicken Stock",
+        "expected_name": "chicken stock",
+        "expected_measure": "100ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 pot Creme Fraiche",
+        "expected_name": "creme fraiche",
+        "expected_measure": "1 pot",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Topping Parmesan",
+        "expected_name": "parmesan",
+        "expected_measure": "Topping",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "4 Chicken Breasts",
+        "expected_name": "chicken breasts",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Bacon",
+        "expected_name": "bacon",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Topping Spinach",
+        "expected_name": "spinach",
+        "expected_measure": "Topping",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Topping Peas",
+        "expected_name": "peas",
+        "expected_measure": "Topping",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "id": "52795",
+    "title": "Chicken Handi",
+    "category": "Chicken",
+    "area": "India",
+    "txt_file": "benchmarks/recipes_50/15_chicken_handi.txt",
+    "ingredients": [
+      {
+        "raw_line": "1.2 kg Chicken",
+        "expected_name": "chicken",
+        "expected_measure": "1.2 kg",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "5 thinly sliced Onion",
+        "expected_name": "onion",
+        "expected_measure": "5 thinly sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 finely chopped Tomatoes",
+        "expected_name": "tomatoes",
+        "expected_measure": "2 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "8 cloves chopped Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "8 cloves chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp Ginger paste",
+        "expected_name": "ginger paste",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc cup Vegetable oil",
+        "expected_name": "vegetable oil",
+        "expected_measure": "\u00bc cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Cumin seeds",
+        "expected_name": "cumin seeds",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tsp Coriander seeds",
+        "expected_name": "coriander seeds",
+        "expected_measure": "3 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Turmeric powder",
+        "expected_name": "turmeric powder",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Chilli powder",
+        "expected_name": "chilli powder",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 Green chilli",
+        "expected_name": "green chilli",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cup Yogurt",
+        "expected_name": "yogurt",
+        "expected_measure": "1 cup",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "\u00be cup Cream",
+        "expected_name": "cream",
+        "expected_measure": "\u00be cup",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "3 tsp Dried fenugreek",
+        "expected_name": "fenugreek",
+        "expected_measure": "3 tsp Dried",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Garam masala",
+        "expected_name": "garam masala",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To taste Salt",
+        "expected_name": "salt",
+        "expected_measure": "To taste",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "id": "52796",
+    "title": "Chicken Alfredo Primavera",
+    "category": "Chicken",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/16_chicken_alfredo_primavera.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 tablespoons Butter",
+        "expected_name": "butter",
+        "expected_measure": "2 tablespoons",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "3 tablespoons Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "3 tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "5 boneless Chicken",
+        "expected_name": "chicken",
+        "expected_measure": "5 boneless",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 teaspoon Salt",
+        "expected_name": "salt",
+        "expected_measure": "1 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cut into 1/2-inch cubes Squash",
+        "expected_name": "squash",
+        "expected_measure": "1 cut into 1/2-inch cubes",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Head chopped Broccoli",
+        "expected_name": "broccoli",
+        "expected_measure": "1 Head chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "8-ounce sliced mushrooms",
+        "expected_name": "mushrooms",
+        "expected_measure": "8-ounce sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 red Pepper",
+        "expected_name": "pepper",
+        "expected_measure": "1 red",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 chopped onion",
+        "expected_name": "onion",
+        "expected_measure": "1 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cloves garlic",
+        "expected_name": "garlic",
+        "expected_measure": "3 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 teaspoon red pepper flakes",
+        "expected_name": "red pepper flakes",
+        "expected_measure": "1/2 teaspoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 cup white wine",
+        "expected_name": "white wine",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 cup milk",
+        "expected_name": "milk",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1/2 cup heavy cream",
+        "expected_name": "heavy cream",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 cup grated Parmesan cheese",
+        "expected_name": "parmesan cheese",
+        "expected_measure": "1 cup grated",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "16 ounces bowtie pasta",
+        "expected_name": "bowtie pasta",
+        "expected_measure": "16 ounces",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "chopped Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "chopped",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "id": "52806",
+    "title": "Tandoori chicken",
+    "category": "Chicken",
+    "area": "India",
+    "txt_file": "benchmarks/recipes_50/17_tandoori_chicken.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 Juice lemons",
+        "expected_name": "lemons",
+        "expected_measure": "2 Juice",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 tsp paprika",
+        "expected_name": "paprika",
+        "expected_measure": "4 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 finely chopped red onions",
+        "expected_name": "red onions",
+        "expected_measure": "2 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "16 skinnless chicken thighs",
+        "expected_name": "chicken thighs",
+        "expected_measure": "16 skinnless",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "For brushing vegetable oil",
+        "expected_name": "vegetable oil",
+        "expected_measure": "For brushing",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "300ml Greek yogurt",
+        "expected_name": "greek yogurt",
+        "expected_measure": "300ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "large piece ginger",
+        "expected_name": "ginger",
+        "expected_measure": "large piece",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 garlic clove",
+        "expected_name": "garlic clove",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00be tsp garam masala",
+        "expected_name": "garam masala",
+        "expected_measure": "\u00be tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00be tsp ground cumin",
+        "expected_name": "ground cumin",
+        "expected_measure": "\u00be tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bd tsp chilli powder",
+        "expected_name": "chilli powder",
+        "expected_measure": "\u00bd tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc tsp turmeric",
+        "expected_name": "turmeric",
+        "expected_measure": "\u00bc tsp",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "id": "52770",
+    "title": "Spaghetti Bolognese",
+    "category": "Beef",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/18_spaghetti_bolognese.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 onions",
+        "expected_name": "onions",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1tbsp olive oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 clove garlic",
+        "expected_name": "garlic",
+        "expected_measure": "1 clove",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "500g lean minced beef",
+        "expected_name": "lean minced beef",
+        "expected_measure": "500g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "90g mushrooms",
+        "expected_name": "mushrooms",
+        "expected_measure": "90g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1tsp dried oregano",
+        "expected_name": "dried oregano",
+        "expected_measure": "1tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g can tomatoes",
+        "expected_name": "tomatoes",
+        "expected_measure": "400g can",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "300ml hot beef stock",
+        "expected_name": "hot beef stock",
+        "expected_measure": "300ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1tbsp tomato puree",
+        "expected_name": "tomato puree",
+        "expected_measure": "1tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1tbsp worcestershire sauce",
+        "expected_name": "worcestershire sauce",
+        "expected_measure": "1tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "350g spaghetti",
+        "expected_name": "spaghetti",
+        "expected_measure": "350g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "Topping parmesan",
+        "expected_name": "parmesan",
+        "expected_measure": "Topping",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "id": "52803",
+    "title": "Beef Wellington",
+    "category": "Beef",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/19_beef_wellington.txt",
+    "ingredients": [
+      {
+        "raw_line": "400g mushrooms",
+        "expected_name": "mushrooms",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1-2tbsp English Mustard",
+        "expected_name": "english mustard",
+        "expected_measure": "1-2tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dash Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "Dash",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "750g piece Beef Fillet",
+        "expected_name": "beef fillet",
+        "expected_measure": "750g piece",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "6-8 slices Parma ham",
+        "expected_name": "parma ham",
+        "expected_measure": "6-8 slices",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "500g Puff Pastry",
+        "expected_name": "puff pastry",
+        "expected_measure": "500g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dusting Flour",
+        "expected_name": "flour",
+        "expected_measure": "Dusting",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "2 Beaten Egg Yolks",
+        "expected_name": "egg yolks",
+        "expected_measure": "2 Beaten",
+        "expected_allergens": [
+          "eggs"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "id": "52812",
+    "title": "Beef Brisket Pot Roast",
+    "category": "Beef",
+    "area": "United States",
+    "txt_file": "benchmarks/recipes_50/20_beef_brisket_pot_roast.txt",
+    "ingredients": [
+      {
+        "raw_line": "4-5 pound Beef Brisket",
+        "expected_name": "beef brisket",
+        "expected_measure": "4-5 pound",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dash Salt",
+        "expected_name": "salt",
+        "expected_measure": "Dash",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Onion",
+        "expected_name": "onion",
+        "expected_measure": "3",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "5 cloves Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "5 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Sprig Thyme",
+        "expected_name": "thyme",
+        "expected_measure": "1 Sprig",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 sprig Rosemary",
+        "expected_name": "rosemary",
+        "expected_measure": "1 sprig",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Bay Leaves",
+        "expected_name": "bay leaves",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 cups beef stock",
+        "expected_name": "beef stock",
+        "expected_measure": "2 cups",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Large Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "3 Large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Tbsp Mustard",
+        "expected_name": "mustard",
+        "expected_measure": "1 Tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Mashed Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "4 Mashed",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "id": "52824",
+    "title": "Beef Sunday Roast",
+    "category": "Beef",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/21_beef_sunday_roast.txt",
+    "ingredients": [
+      {
+        "raw_line": "8 slices Beef",
+        "expected_name": "beef",
+        "expected_measure": "8 slices",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "12 florets Broccoli",
+        "expected_name": "broccoli",
+        "expected_measure": "12 florets",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Packet Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "1 Packet",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Packet Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "1 Packet",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "140g plain flour",
+        "expected_name": "plain flour",
+        "expected_measure": "140g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "4 Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "4",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "200ml milk",
+        "expected_name": "milk",
+        "expected_measure": "200ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "drizzle (for cooking) sunflower oil",
+        "expected_name": "sunflower oil",
+        "expected_measure": "drizzle (for cooking)",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "id": "52826",
+    "title": "Braised Beef Chilli",
+    "category": "Beef",
+    "area": "Mexican",
+    "txt_file": "benchmarks/recipes_50/22_braised_beef_chilli.txt",
+    "ingredients": [
+      {
+        "raw_line": "1kg Beef",
+        "expected_name": "beef",
+        "expected_measure": "1kg",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Onions",
+        "expected_name": "onions",
+        "expected_measure": "3",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 cloves Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "4 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Dash Olive oil",
+        "expected_name": "olive oil",
+        "expected_measure": "Dash",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "300g Chorizo",
+        "expected_name": "chorizo",
+        "expected_measure": "300g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Cumin",
+        "expected_name": "cumin",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Allspice",
+        "expected_name": "allspice",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Cloves",
+        "expected_name": "cloves",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Cinnamon stick",
+        "expected_name": "cinnamon stick",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Bay Leaves",
+        "expected_name": "bay leaves",
+        "expected_measure": "3",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp dried Oregano",
+        "expected_name": "oregano",
+        "expected_measure": "2 tsp dried",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 ancho Ancho Chillies",
+        "expected_name": "ancho chillies",
+        "expected_measure": "2 ancho",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tbsp Balsamic Vinegar",
+        "expected_name": "balsamic vinegar",
+        "expected_measure": "3 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 x 400g Plum Tomatoes",
+        "expected_name": "plum tomatoes",
+        "expected_measure": "2 x 400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbsp Tomato Ketchup",
+        "expected_name": "tomato ketchup",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbsp Dark Brown Sugar",
+        "expected_name": "dark brown sugar",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 x 400g tins Borlotti Beans",
+        "expected_name": "borlotti beans",
+        "expected_measure": "2 x 400g tins",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "id": "52827",
+    "title": "Massaman Beef curry",
+    "category": "Beef",
+    "area": "Thai",
+    "txt_file": "benchmarks/recipes_50/23_massaman_beef_curry.txt",
+    "ingredients": [
+      {
+        "raw_line": "85g Peanuts",
+        "expected_name": "peanuts",
+        "expected_measure": "85g",
+        "expected_allergens": [
+          "peanuts"
+        ]
+      },
+      {
+        "raw_line": "400ml can Coconut cream",
+        "expected_name": "coconut cream",
+        "expected_measure": "400ml can",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "4 tbsp Massaman curry paste",
+        "expected_name": "massaman curry paste",
+        "expected_measure": "4 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "600g stewing cut into strips Beef",
+        "expected_name": "beef",
+        "expected_measure": "600g stewing cut into strips",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "450g waxy Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "450g waxy",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cut thin wedges Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 cut thin wedges",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 leaves Lime",
+        "expected_name": "lime",
+        "expected_measure": "4 leaves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Cinnamon stick",
+        "expected_name": "cinnamon stick",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp Tamarind paste",
+        "expected_name": "tamarind paste",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp palm or soft light Brown sugar",
+        "expected_name": "brown sugar",
+        "expected_measure": "1 tbsp palm or soft light",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp Fish Sauce",
+        "expected_name": "fish sauce",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": [
+          "fish"
+        ]
+      },
+      {
+        "raw_line": "1 red deseeded and finely sliced, to serve chilli",
+        "expected_name": "chilli",
+        "expected_measure": "1 red deseeded and finely sliced, to serve",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "to serve Jasmine Rice",
+        "expected_name": "jasmine rice",
+        "expected_measure": "to serve",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "id": "52777",
+    "title": "Mediterranean Pasta Salad",
+    "category": "Seafood",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/24_mediterranean_pasta_salad.txt",
+    "ingredients": [
+      {
+        "raw_line": "200 g mozzarella balls",
+        "expected_name": "mozzarella balls",
+        "expected_measure": "200 g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "250 g baby plum tomatoes",
+        "expected_name": "baby plum tomatoes",
+        "expected_measure": "250 g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1  bunch fresh basil",
+        "expected_name": "fresh basil",
+        "expected_measure": "1  bunch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "350 g farfalle",
+        "expected_name": "farfalle",
+        "expected_measure": "350 g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3  tablespoons extra virgin olive oil",
+        "expected_name": "extra virgin olive oil",
+        "expected_measure": "3  tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "40 g Green Olives",
+        "expected_name": "green olives",
+        "expected_measure": "40 g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "200 g tuna",
+        "expected_name": "tuna",
+        "expected_measure": "200 g",
+        "expected_allergens": [
+          "fish"
+        ]
+      },
+      {
+        "raw_line": "to taste salt",
+        "expected_name": "salt",
+        "expected_measure": "to taste",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "to taste pepper",
+        "expected_name": "pepper",
+        "expected_measure": "to taste",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "id": "52819",
+    "title": "Cajun spiced fish tacos",
+    "category": "Seafood",
+    "area": "Mexican",
+    "txt_file": "benchmarks/recipes_50/25_cajun_spiced_fish_tacos.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 tbsp cajun",
+        "expected_name": "cajun",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp cayenne pepper",
+        "expected_name": "cayenne pepper",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 fillets white fish",
+        "expected_name": "white fish",
+        "expected_measure": "4 fillets",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp vegetable oil",
+        "expected_name": "vegetable oil",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "8 flour tortilla",
+        "expected_name": "flour tortilla",
+        "expected_measure": "8",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "1 sliced avocado",
+        "expected_name": "avocado",
+        "expected_measure": "1 sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 shredded little gem lettuce",
+        "expected_name": "little gem lettuce",
+        "expected_measure": "2 shredded",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 shredded Spring Onions",
+        "expected_name": "spring onions",
+        "expected_measure": "4 shredded",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 x 300ml salsa",
+        "expected_name": "salsa",
+        "expected_measure": "1 x 300ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 pot sour cream",
+        "expected_name": "sour cream",
+        "expected_measure": "1 pot",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 lemon",
+        "expected_name": "lemon",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 clove finely chopped garlic",
+        "expected_name": "garlic",
+        "expected_measure": "1 clove finely chopped",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "id": "52823",
+    "title": "Salmon Prawn Risotto",
+    "category": "Seafood",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/26_salmon_prawn_risotto.txt",
+    "ingredients": [
+      {
+        "raw_line": "50g/2oz butter",
+        "expected_name": "butter",
+        "expected_measure": "50g/2oz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 finely chopped onion",
+        "expected_name": "onion",
+        "expected_measure": "1 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g rice",
+        "expected_name": "rice",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "125ml white wine",
+        "expected_name": "white wine",
+        "expected_measure": "125ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 litre hot vegetable stock",
+        "expected_name": "vegetable stock",
+        "expected_measure": "1 litre hot",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "The juice and zest of one lemon",
+        "expected_name": "lemon",
+        "expected_measure": "The juice and zest of one",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "240g large King Prawns",
+        "expected_name": "king prawns",
+        "expected_measure": "240g large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g salmon",
+        "expected_name": "salmon",
+        "expected_measure": "150g",
+        "expected_allergens": [
+          "fish"
+        ]
+      },
+      {
+        "raw_line": "100g tips blanched briefly in boiling water asparagus",
+        "expected_name": "asparagus",
+        "expected_measure": "100g tips blanched briefly in boiling water",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "ground black pepper",
+        "expected_name": "black pepper",
+        "expected_measure": "ground",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "50g shavings Parmesan",
+        "expected_name": "parmesan",
+        "expected_measure": "50g shavings",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "id": "52836",
+    "title": "Seafood fideu\u00e0",
+    "category": "Seafood",
+    "area": "Spanish",
+    "txt_file": "benchmarks/recipes_50/27_seafood_fideu\u00e0.txt",
+    "ingredients": [
+      {
+        "raw_line": "400g Mussels",
+        "expected_name": "mussels",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "8 Prawns",
+        "expected_name": "prawns",
+        "expected_measure": "8",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 pinches Saffron",
+        "expected_name": "saffron",
+        "expected_measure": "2 pinches",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "350g Vermicelli Pasta",
+        "expected_name": "vermicelli pasta",
+        "expected_measure": "350g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "5 tblsp Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "5 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Onions",
+        "expected_name": "onions",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 cloves Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "3 cloves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbs Paprika",
+        "expected_name": "paprika",
+        "expected_measure": "2 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tail Monkfish",
+        "expected_name": "monkfish",
+        "expected_measure": "1 tail",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Baby Squid",
+        "expected_name": "baby squid",
+        "expected_measure": "4",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "650ml Fish Stock",
+        "expected_name": "fish stock",
+        "expected_measure": "650ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 large Tomatoes",
+        "expected_name": "tomatoes",
+        "expected_measure": "2 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Juice of 1 Lemon",
+        "expected_name": "lemon",
+        "expected_measure": "Juice of 1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Topping Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "Topping",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "id": "52852",
+    "title": "Tuna Nicoise",
+    "category": "Seafood",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/28_tuna_nicoise.txt",
+    "ingredients": [
+      {
+        "raw_line": "450g Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "450g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "4",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "1 tbls Red Wine Vinegar",
+        "expected_name": "red wine vinegar",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Capers",
+        "expected_name": "capers",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "50g Sunflower Oil",
+        "expected_name": "sunflower oil",
+        "expected_measure": "50g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bd Red Onions",
+        "expected_name": "red onions",
+        "expected_measure": "\u00bd",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100g Spinach",
+        "expected_name": "spinach",
+        "expected_measure": "100g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g Tuna",
+        "expected_name": "tuna",
+        "expected_measure": "400g",
+        "expected_allergens": [
+          "fish"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "id": "52822",
+    "title": "Toad In The Hole",
+    "category": "Pork",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/29_toad_in_the_hole.txt",
+    "ingredients": [
+      {
+        "raw_line": "8 sausages",
+        "expected_name": "sausages",
+        "expected_measure": "8",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tbsp vegetable oil",
+        "expected_name": "vegetable oil",
+        "expected_measure": "3 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100g plain flour",
+        "expected_name": "plain flour",
+        "expected_measure": "100g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "2 medium eggs",
+        "expected_name": "eggs",
+        "expected_measure": "2 medium",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "1 tbsp grated horseradish",
+        "expected_name": "horseradish",
+        "expected_measure": "1 tbsp grated",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "225ml milk",
+        "expected_name": "milk",
+        "expected_measure": "225ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "200g cherry tomatoes",
+        "expected_name": "cherry tomatoes",
+        "expected_measure": "200g",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "id": "52828",
+    "title": "Vietnamese Grilled Pork (bun-thit-nuong)",
+    "category": "Pork",
+    "area": "Vietnamese",
+    "txt_file": "benchmarks/recipes_50/30_vietnamese_grilled_pork__bun_thit_n.txt",
+    "ingredients": [
+      {
+        "raw_line": "1.5 pounds sliced Pork",
+        "expected_name": "pork",
+        "expected_measure": "1.5 pounds sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 package thin Rice Vermicelli",
+        "expected_name": "rice vermicelli",
+        "expected_measure": "1 package thin",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4-6 Egg Rolls",
+        "expected_name": "egg rolls",
+        "expected_measure": "4-6",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "3 tablespoons minced Challots",
+        "expected_name": "challots",
+        "expected_measure": "3 tablespoons minced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1.5 tablespoons minced garlic Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "1.5 tablespoons minced garlic",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc cup Sugar",
+        "expected_name": "sugar",
+        "expected_measure": "\u00bc cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tablespoon Fish Sauce",
+        "expected_name": "fish sauce",
+        "expected_measure": "1 tablespoon",
+        "expected_allergens": [
+          "fish"
+        ]
+      },
+      {
+        "raw_line": "\u00bd tablespoon thick Soy sauce",
+        "expected_name": "soy sauce",
+        "expected_measure": "\u00bd tablespoon thick",
+        "expected_allergens": [
+          "gluten",
+          "soy"
+        ]
+      },
+      {
+        "raw_line": "\u00bd tablespoon Pepper",
+        "expected_name": "pepper",
+        "expected_measure": "\u00bd tablespoon",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 tablespoons Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "3 tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Sliced Cucumber",
+        "expected_name": "cucumber",
+        "expected_measure": "Sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Leaves Mint",
+        "expected_name": "mint",
+        "expected_measure": "Leaves",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Crushed Peanuts",
+        "expected_name": "peanuts",
+        "expected_measure": "Crushed",
+        "expected_allergens": [
+          "peanuts"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "id": "52847",
+    "title": "Pork Cassoulet",
+    "category": "Pork",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/31_pork_cassoulet.txt",
+    "ingredients": [
+      {
+        "raw_line": "4 tbsp Goose Fat",
+        "expected_name": "goose fat",
+        "expected_measure": "4 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "350g Pork",
+        "expected_name": "pork",
+        "expected_measure": "350g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "10 Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "10",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 thinly sliced Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "1 thinly sliced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Fennel Seeds",
+        "expected_name": "fennel seeds",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Red Wine Vinegar",
+        "expected_name": "red wine vinegar",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "600ml Vegetable Stock",
+        "expected_name": "vegetable stock",
+        "expected_measure": "600ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tblsp Tomato Puree",
+        "expected_name": "tomato puree",
+        "expected_measure": "1 tblsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 sticks Rosemary",
+        "expected_name": "rosemary",
+        "expected_measure": "2 sticks",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Handful Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "Handful",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g Haricot Beans",
+        "expected_name": "haricot beans",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tblsp Breadcrumbs",
+        "expected_name": "breadcrumbs",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "drizzle Oil",
+        "expected_name": "oil",
+        "expected_measure": "drizzle",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "to serve Bread",
+        "expected_name": "bread",
+        "expected_measure": "to serve",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "to serve Broccoli",
+        "expected_name": "broccoli",
+        "expected_measure": "to serve",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "id": "52926",
+    "title": "Tourtiere",
+    "category": "Pork",
+    "area": "Canadian",
+    "txt_file": "benchmarks/recipes_50/32_tourtiere.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 medium Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "1 medium",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Sunflower Oil",
+        "expected_name": "sunflower oil",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "500g Minced Pork",
+        "expected_name": "minced pork",
+        "expected_measure": "500g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 finely chopped Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 finely chopped Garlic Clove",
+        "expected_name": "garlic clove",
+        "expected_measure": "1 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc tsp Cinnamon",
+        "expected_name": "cinnamon",
+        "expected_measure": "\u00bc tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc tsp Allspice",
+        "expected_name": "allspice",
+        "expected_measure": "\u00bc tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "\u00bc tsp Nutmeg",
+        "expected_name": "nutmeg",
+        "expected_measure": "\u00bc tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100ml Vegetable Stock",
+        "expected_name": "vegetable stock",
+        "expected_measure": "100ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g Shortcrust Pastry",
+        "expected_name": "shortcrust pastry",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To Glaze Egg",
+        "expected_name": "egg",
+        "expected_measure": "To Glaze",
+        "expected_allergens": [
+          "eggs"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "id": "52775",
+    "title": "Vegan Lasagna",
+    "category": "Vegan",
+    "area": "Italian",
+    "txt_file": "benchmarks/recipes_50/33_vegan_lasagna.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 cups green red lentils",
+        "expected_name": "green red lentils",
+        "expected_measure": "1 cups",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 onion",
+        "expected_name": "onion",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 small zucchini",
+        "expected_name": "zucchini",
+        "expected_measure": "1 small",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "sprinking coriander",
+        "expected_name": "coriander",
+        "expected_measure": "sprinking",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g spinach",
+        "expected_name": "spinach",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "10 lasagne sheets",
+        "expected_name": "lasagne sheets",
+        "expected_measure": "10",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "35g vegan butter",
+        "expected_name": "vegan butter",
+        "expected_measure": "35g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "4 tablespoons flour",
+        "expected_name": "flour",
+        "expected_measure": "4 tablespoons",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "300ml soya milk",
+        "expected_name": "soya milk",
+        "expected_measure": "300ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1.5 teaspoons mustard",
+        "expected_name": "mustard",
+        "expected_measure": "1.5 teaspoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 teaspoon vinegar",
+        "expected_name": "vinegar",
+        "expected_measure": "1 teaspoon",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "id": "52794",
+    "title": "Vegan Chocolate Cake",
+    "category": "Vegan",
+    "area": "United States",
+    "txt_file": "benchmarks/recipes_50/34_vegan_chocolate_cake.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 1/4 cup Self-raising Flour",
+        "expected_name": "self-raising flour",
+        "expected_measure": "1 1/4 cup",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "1/2 cup coco sugar",
+        "expected_name": "coco sugar",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/3 cup raw cacao",
+        "expected_name": "cacao",
+        "expected_measure": "1/3 cup raw",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp baking powder",
+        "expected_name": "baking powder",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 flax eggs",
+        "expected_name": "flax eggs",
+        "expected_measure": "2",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "1/2 cup almond milk",
+        "expected_name": "almond milk",
+        "expected_measure": "1/2 cup",
+        "expected_allergens": [
+          "dairy",
+          "nuts"
+        ]
+      },
+      {
+        "raw_line": "1 tsp vanilla",
+        "expected_name": "vanilla",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 cup boiling water",
+        "expected_name": "water",
+        "expected_measure": "1/2 cup boiling",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "id": "53250",
+    "title": "Vegan banh mi",
+    "category": "Vegan",
+    "area": "Vietnamese",
+    "txt_file": "benchmarks/recipes_50/35_vegan_banh_mi.txt",
+    "ingredients": [
+      {
+        "raw_line": "150g Raw Vegetables",
+        "expected_name": "raw vegetables",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3  tablespoons Vegan White Wine Vinegar",
+        "expected_name": "vegan white wine vinegar",
+        "expected_measure": "3  tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Golden Caster Sugar",
+        "expected_name": "golden caster sugar",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Baguette",
+        "expected_name": "baguette",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100g Hummus",
+        "expected_name": "hummus",
+        "expected_measure": "100g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "175g Tempeh",
+        "expected_name": "tempeh",
+        "expected_measure": "175g",
+        "expected_allergens": [
+          "soy"
+        ]
+      },
+      {
+        "raw_line": "Handful Coriander",
+        "expected_name": "coriander",
+        "expected_measure": "Handful",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Handful Mint",
+        "expected_name": "mint",
+        "expected_measure": "Handful",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To serve Hotsauce",
+        "expected_name": "hotsauce",
+        "expected_measure": "To serve",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "id": "52913",
+    "title": "Brie wrapped in prosciutto & brioche",
+    "category": "Side",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/36_brie_wrapped_in_prosciutto___brioch.txt",
+    "ingredients": [
+      {
+        "raw_line": "375g Plain Flour",
+        "expected_name": "plain flour",
+        "expected_measure": "375g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "50g Caster Sugar",
+        "expected_name": "caster sugar",
+        "expected_measure": "50g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "7g Yeast",
+        "expected_name": "yeast",
+        "expected_measure": "7g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "75g Milk",
+        "expected_name": "milk",
+        "expected_measure": "75g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "3 Large Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "3 Large",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "180g Butter",
+        "expected_name": "butter",
+        "expected_measure": "180g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "250g Brie",
+        "expected_name": "brie",
+        "expected_measure": "250g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "8 slices Prosciutto",
+        "expected_name": "prosciutto",
+        "expected_measure": "8 slices",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "id": "52914",
+    "title": "Boulang\u00e8re Potatoes",
+    "category": "Side",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/37_boulang\u00e8re_potatoes.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 finely chopped Onions",
+        "expected_name": "onions",
+        "expected_measure": "2 finely chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "sprigs of fresh Thyme",
+        "expected_name": "thyme",
+        "expected_measure": "sprigs of fresh",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbs Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "2 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1.5kg Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "1.5kg",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "425g Vegetable Stock",
+        "expected_name": "vegetable stock",
+        "expected_measure": "425g",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "id": "52922",
+    "title": "Prawn & Fennel Bisque",
+    "category": "Side",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/38_prawn___fennel_bisque.txt",
+    "ingredients": [
+      {
+        "raw_line": "450g Tiger Prawns",
+        "expected_name": "tiger prawns",
+        "expected_measure": "450g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 tbs Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "4 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Fennel",
+        "expected_name": "fennel",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 chopped Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "2 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150ml Dry White Wine",
+        "expected_name": "dry white wine",
+        "expected_measure": "150ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbs Brandy",
+        "expected_name": "brandy",
+        "expected_measure": "1 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "400g Chopped Tomatoes",
+        "expected_name": "chopped tomatoes",
+        "expected_measure": "400g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1L Fish Stock",
+        "expected_name": "fish stock",
+        "expected_measure": "1L",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 pinches Paprika",
+        "expected_name": "paprika",
+        "expected_measure": "2 pinches",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150ml Double Cream",
+        "expected_name": "double cream",
+        "expected_measure": "150ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "8 Prawns",
+        "expected_name": "prawns",
+        "expected_measure": "8",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "id": "52925",
+    "title": "Split Pea Soup",
+    "category": "Side",
+    "area": "Canadian",
+    "txt_file": "benchmarks/recipes_50/39_split_pea_soup.txt",
+    "ingredients": [
+      {
+        "raw_line": "1kg Ham",
+        "expected_name": "ham",
+        "expected_measure": "1kg",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "200g (soaked overnight) Peas",
+        "expected_name": "peas",
+        "expected_measure": "200g (soaked overnight)",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 chopped Onions",
+        "expected_name": "onions",
+        "expected_measure": "2 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 chopped Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "2 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 Bay Leaves",
+        "expected_name": "bay leaves",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 chopped Celery",
+        "expected_name": "celery",
+        "expected_measure": "1 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "300g Frozen Peas",
+        "expected_name": "frozen peas",
+        "expected_measure": "300g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "to serve Bread",
+        "expected_name": "bread",
+        "expected_measure": "to serve",
+        "expected_allergens": [
+          "gluten"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "id": "52977",
+    "title": "Corba",
+    "category": "Side",
+    "area": "Turkish",
+    "txt_file": "benchmarks/recipes_50/40_corba.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 cup Lentils",
+        "expected_name": "lentils",
+        "expected_measure": "1 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 large Carrots",
+        "expected_name": "carrots",
+        "expected_measure": "1 large",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbs Tomato Puree",
+        "expected_name": "tomato puree",
+        "expected_measure": "1 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp Cumin",
+        "expected_name": "cumin",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp Paprika",
+        "expected_name": "paprika",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 tsp Mint",
+        "expected_name": "mint",
+        "expected_measure": "1/2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/2 tsp Thyme",
+        "expected_name": "thyme",
+        "expected_measure": "1/2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/4 tsp Black Pepper",
+        "expected_name": "black pepper",
+        "expected_measure": "1/4 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/4 tsp Red Pepper Flakes",
+        "expected_name": "red pepper flakes",
+        "expected_measure": "1/4 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 cups Vegetable Stock",
+        "expected_name": "vegetable stock",
+        "expected_measure": "4 cups",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 cup Water",
+        "expected_name": "water",
+        "expected_measure": "1 cup",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Pinch Sea Salt",
+        "expected_name": "sea salt",
+        "expected_measure": "Pinch",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 41,
+    "id": "52962",
+    "title": "Salmon Eggs Eggs Benedict",
+    "category": "Breakfast",
+    "area": "United States",
+    "txt_file": "benchmarks/recipes_50/41_salmon_eggs_eggs_benedict.txt",
+    "ingredients": [
+      {
+        "raw_line": "4 Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "4",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "2 tbs White Wine Vinegar",
+        "expected_name": "white wine vinegar",
+        "expected_measure": "2 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 English Muffins",
+        "expected_name": "english muffins",
+        "expected_measure": "2",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To serve Butter",
+        "expected_name": "butter",
+        "expected_measure": "To serve",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "8 slices Smoked Salmon",
+        "expected_name": "smoked salmon",
+        "expected_measure": "8 slices",
+        "expected_allergens": [
+          "fish"
+        ]
+      },
+      {
+        "raw_line": "2 tsp Lemon Juice",
+        "expected_name": "lemon juice",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Yolkes Egg",
+        "expected_name": "egg",
+        "expected_measure": "3 Yolkes",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "125g Unsalted Butter",
+        "expected_name": "unsalted butter",
+        "expected_measure": "125g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "id": "52964",
+    "title": "Smoked Haddock Kedgeree",
+    "category": "Breakfast",
+    "area": "India",
+    "txt_file": "benchmarks/recipes_50/42_smoked_haddock_kedgeree.txt",
+    "ingredients": [
+      {
+        "raw_line": "50g Butter",
+        "expected_name": "butter",
+        "expected_measure": "50g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 chopped Onion",
+        "expected_name": "onion",
+        "expected_measure": "1 chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Pods Cardamom",
+        "expected_name": "cardamom",
+        "expected_measure": "3 Pods",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1/4 tsp Turmeric",
+        "expected_name": "turmeric",
+        "expected_measure": "1/4 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 small Cinnamon Stick",
+        "expected_name": "cinnamon stick",
+        "expected_measure": "1 small",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Sprigs of fresh Bay Leaf",
+        "expected_name": "bay leaf",
+        "expected_measure": "Sprigs of fresh",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "450g Basmati Rice",
+        "expected_name": "basmati rice",
+        "expected_measure": "450g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Litre Chicken Stock",
+        "expected_name": "chicken stock",
+        "expected_measure": "1 Litre",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "750g Smoked Haddock",
+        "expected_name": "smoked haddock",
+        "expected_measure": "750g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3 Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "3",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "3 tblsp chopped Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "3 tblsp chopped",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 chopped Lemon",
+        "expected_name": "lemon",
+        "expected_measure": "1 chopped",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "id": "52965",
+    "title": "Breakfast Potatoes",
+    "category": "Breakfast",
+    "area": "Canadian",
+    "txt_file": "benchmarks/recipes_50/43_breakfast_potatoes.txt",
+    "ingredients": [
+      {
+        "raw_line": "3 Medium Potatoes",
+        "expected_name": "potatoes",
+        "expected_measure": "3 Medium",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbs Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 strips Bacon",
+        "expected_name": "bacon",
+        "expected_measure": "2 strips",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Minced Garlic Clove",
+        "expected_name": "garlic clove",
+        "expected_measure": "Minced",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbs Maple Syrup",
+        "expected_name": "maple syrup",
+        "expected_measure": "1 tbs",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Garnish Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "Garnish",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Pinch Salt",
+        "expected_name": "salt",
+        "expected_measure": "Pinch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Pinch Pepper",
+        "expected_name": "pepper",
+        "expected_measure": "Pinch",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To taste Allspice",
+        "expected_name": "allspice",
+        "expected_measure": "To taste",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "id": "53165",
+    "title": "Torrijas with sherry",
+    "category": "Breakfast",
+    "area": "Spanish",
+    "txt_file": "benchmarks/recipes_50/44_torrijas_with_sherry.txt",
+    "ingredients": [
+      {
+        "raw_line": "2 medium Egg",
+        "expected_name": "egg",
+        "expected_measure": "2 medium",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "2 tbsp Double Cream",
+        "expected_name": "double cream",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "2 tblsp Milk",
+        "expected_name": "milk",
+        "expected_measure": "2 tblsp",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "3 tsp Golden Caster Sugar",
+        "expected_name": "golden caster sugar",
+        "expected_measure": "3 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "3  tablespoons Sweet Sherry",
+        "expected_name": "sweet sherry",
+        "expected_measure": "3  tablespoons",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "4 thick slices Bread",
+        "expected_name": "bread",
+        "expected_measure": "4 thick slices",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "For frying Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "For frying",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To serve Icing Sugar",
+        "expected_name": "icing sugar",
+        "expected_measure": "To serve",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "To serve Creme Fraiche",
+        "expected_name": "creme fraiche",
+        "expected_measure": "To serve",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "id": "52767",
+    "title": "Bakewell tart",
+    "category": "Dessert",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/45_bakewell_tart.txt",
+    "ingredients": [
+      {
+        "raw_line": "175g/6oz plain flour",
+        "expected_name": "plain flour",
+        "expected_measure": "175g/6oz",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "75g/2\u00bdoz chilled butter",
+        "expected_name": "chilled butter",
+        "expected_measure": "75g/2\u00bdoz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "2-3 tbsp cold water",
+        "expected_name": "cold water",
+        "expected_measure": "2-3 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp raspberry jam",
+        "expected_name": "raspberry jam",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "125g/4\u00bdoz butter",
+        "expected_name": "butter",
+        "expected_measure": "125g/4\u00bdoz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "125g/4\u00bdoz caster sugar",
+        "expected_name": "caster sugar",
+        "expected_measure": "125g/4\u00bdoz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "125g/4\u00bdoz ground almonds",
+        "expected_name": "ground almonds",
+        "expected_measure": "125g/4\u00bdoz",
+        "expected_allergens": [
+          "nuts"
+        ]
+      },
+      {
+        "raw_line": "1 free-range egg, beaten",
+        "expected_name": "free-range egg, beaten",
+        "expected_measure": "1",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "\u00bd tsp almond extract",
+        "expected_name": "almond extract",
+        "expected_measure": "\u00bd tsp",
+        "expected_allergens": [
+          "nuts"
+        ]
+      },
+      {
+        "raw_line": "50g/1\u00beoz flaked almonds",
+        "expected_name": "flaked almonds",
+        "expected_measure": "50g/1\u00beoz",
+        "expected_allergens": [
+          "nuts"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 46,
+    "id": "52776",
+    "title": "Chocolate Gateau",
+    "category": "Dessert",
+    "area": "France",
+    "txt_file": "benchmarks/recipes_50/46_chocolate_gateau.txt",
+    "ingredients": [
+      {
+        "raw_line": "250g Plain chocolate",
+        "expected_name": "plain chocolate",
+        "expected_measure": "250g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "175g Butter",
+        "expected_name": "butter",
+        "expected_measure": "175g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "2 tablespoons Milk",
+        "expected_name": "milk",
+        "expected_measure": "2 tablespoons",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "5 Eggs",
+        "expected_name": "eggs",
+        "expected_measure": "5",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "175g Granulated Sugar",
+        "expected_name": "granulated sugar",
+        "expected_measure": "175g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "125g Flour",
+        "expected_name": "flour",
+        "expected_measure": "125g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 47,
+    "id": "52788",
+    "title": "Christmas Pudding Flapjack",
+    "category": "Dessert",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/47_christmas_pudding_flapjack.txt",
+    "ingredients": [
+      {
+        "raw_line": "250g salted butter",
+        "expected_name": "salted butter",
+        "expected_measure": "250g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "225g dark soft brown sugar",
+        "expected_name": "dark soft brown sugar",
+        "expected_measure": "225g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "150g golden syrup",
+        "expected_name": "golden syrup",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Zest of 1 orange",
+        "expected_name": "orange",
+        "expected_measure": "Zest of 1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "500g rolled oats",
+        "expected_name": "rolled oats",
+        "expected_measure": "500g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "250g Christmas pudding",
+        "expected_name": "christmas pudding",
+        "expected_measure": "250g",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "id": "52792",
+    "title": "Bread and Butter Pudding",
+    "category": "Dessert",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/48_bread_and_butter_pudding.txt",
+    "ingredients": [
+      {
+        "raw_line": "25g/1oz butter",
+        "expected_name": "butter",
+        "expected_measure": "25g/1oz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "8 thin slices bread",
+        "expected_name": "bread",
+        "expected_measure": "8 thin slices",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "50g/2oz sultanas",
+        "expected_name": "sultanas",
+        "expected_measure": "50g/2oz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tsp cinnamon",
+        "expected_name": "cinnamon",
+        "expected_measure": "2 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "350ml/12fl milk",
+        "expected_name": "milk",
+        "expected_measure": "350ml/12fl",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "50ml/2fl oz double cream",
+        "expected_name": "double cream",
+        "expected_measure": "50ml/2fl oz",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "2 free-range eggs",
+        "expected_name": "eggs",
+        "expected_measure": "2 free-range",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "25g/1oz sugar",
+        "expected_name": "sugar",
+        "expected_measure": "25g/1oz",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "grated, to taste nutmeg",
+        "expected_name": "nutmeg",
+        "expected_measure": "grated, to taste",
+        "expected_allergens": []
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "id": "52793",
+    "title": "Sticky Toffee Pudding Ultimate",
+    "category": "Dessert",
+    "area": "British",
+    "txt_file": "benchmarks/recipes_50/49_sticky_toffee_pudding_ultimate.txt",
+    "ingredients": [
+      {
+        "raw_line": "225g Medjool dates",
+        "expected_name": "medjool dates",
+        "expected_measure": "225g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "175ml Boiling water",
+        "expected_name": "water",
+        "expected_measure": "175ml Boiling",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tsp vanilla extract",
+        "expected_name": "vanilla extract",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "175g self-raising flour",
+        "expected_name": "self-raising flour",
+        "expected_measure": "175g",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "1 tsp bicarbonate of soda",
+        "expected_name": "bicarbonate of soda",
+        "expected_measure": "1 tsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 eggs",
+        "expected_name": "eggs",
+        "expected_measure": "2",
+        "expected_allergens": [
+          "eggs"
+        ]
+      },
+      {
+        "raw_line": "85g butter",
+        "expected_name": "butter",
+        "expected_measure": "85g",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "140g demerara sugar",
+        "expected_name": "demerara sugar",
+        "expected_measure": "140g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "2 tbsp black treacle",
+        "expected_name": "black treacle",
+        "expected_measure": "2 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100ml milk",
+        "expected_name": "milk",
+        "expected_measure": "100ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "1 scoop ice cream",
+        "expected_name": "ice cream",
+        "expected_measure": "1 scoop",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "175g muscovado sugar",
+        "expected_name": "muscovado sugar",
+        "expected_measure": "175g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "225ml double cream",
+        "expected_name": "double cream",
+        "expected_measure": "225ml",
+        "expected_allergens": [
+          "dairy"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "id": "52834",
+    "title": "Beef stroganoff",
+    "category": "Beef",
+    "area": "Russian",
+    "txt_file": "benchmarks/recipes_50/50_beef_stroganoff.txt",
+    "ingredients": [
+      {
+        "raw_line": "1 tbls Olive Oil",
+        "expected_name": "olive oil",
+        "expected_measure": "1 tbls",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 Onions",
+        "expected_name": "onions",
+        "expected_measure": "1",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 clove Garlic",
+        "expected_name": "garlic",
+        "expected_measure": "1 clove",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp Butter",
+        "expected_name": "butter",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": [
+          "dairy"
+        ]
+      },
+      {
+        "raw_line": "250g Mushrooms",
+        "expected_name": "mushrooms",
+        "expected_measure": "250g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "500g Beef Fillet",
+        "expected_name": "beef fillet",
+        "expected_measure": "500g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1tbsp Plain Flour",
+        "expected_name": "plain flour",
+        "expected_measure": "1tbsp",
+        "expected_allergens": [
+          "gluten"
+        ]
+      },
+      {
+        "raw_line": "150g Creme Fraiche",
+        "expected_name": "creme fraiche",
+        "expected_measure": "150g",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "1 tbsp English Mustard",
+        "expected_name": "english mustard",
+        "expected_measure": "1 tbsp",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "100ml Beef Stock",
+        "expected_name": "beef stock",
+        "expected_measure": "100ml",
+        "expected_allergens": []
+      },
+      {
+        "raw_line": "Topping Parsley",
+        "expected_name": "parsley",
+        "expected_measure": "Topping",
+        "expected_allergens": []
+      }
+    ]
+  }
+]

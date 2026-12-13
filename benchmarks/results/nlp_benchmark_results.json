@@ -1,0 +1,385 @@
+{
+  "num_recipes": 50,
+  "extraction_metrics": {
+    "heuristic_baseline": {
+      "num_lines": 534,
+      "exact_match": 0.5206,
+      "token_f1": 0.8354,
+      "core_inclusion_rate": 0.9963
+    },
+    "crf_nlp_pipeline": {
+      "num_lines": 534,
+      "exact_match": 0.8464,
+      "token_f1": 0.9454,
+      "core_inclusion_rate": 0.9869
+    }
+  },
+  "allergen_metrics": {
+    "tp": 123,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "sample_mismatches": [
+    {
+      "raw": "1 tbls Olive Oil",
+      "expected": "olive oil",
+      "heuristic_pred": "tbls olive oil",
+      "crf_pred": "tbls olive oil",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "1 tbls Tomato Puree",
+      "expected": "tomato puree",
+      "heuristic_pred": "tbls tomato puree",
+      "crf_pred": "tbls tomato puree",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "1 tbls Olive Oil",
+      "expected": "olive oil",
+      "heuristic_pred": "tbls olive oil",
+      "crf_pred": "tbls olive oil",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "2 tsp ground Cinnamon",
+      "expected": "cinnamon",
+      "heuristic_pred": "ground cinnamon",
+      "crf_pred": "ground cinnamon",
+      "crf_f1": 0.667
+    },
+    {
+      "raw": "800g Chopped Tomatoes",
+      "expected": "chopped tomatoes",
+      "heuristic_pred": "chopped tomatoes",
+      "crf_pred": "tomatoes",
+      "crf_f1": 0.667
+    },
+    {
+      "raw": "2 tblsp Olive Oil",
+      "expected": "olive oil",
+      "heuristic_pred": "tblsp olive oil",
+      "crf_pred": "tblsp olive oil",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "24 Skinned King Prawns",
+      "expected": "king prawns",
+      "heuristic_pred": "skinned king prawns",
+      "crf_pred": "skinned king prawns",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "Leaves Lettuce",
+      "expected": "lettuce",
+      "heuristic_pred": "leaves lettuce",
+      "crf_pred": "leaves lettuce",
+      "crf_f1": 0.667
+    },
+    {
+      "raw": "As required Salt",
+      "expected": "salt",
+      "heuristic_pred": "as required salt",
+      "crf_pred": "as required salt",
+      "crf_f1": 0.5
+    },
+    {
+      "raw": "As required Black Pepper",
+      "expected": "black pepper",
+      "heuristic_pred": "as required black pepper",
+      "crf_pred": "as required black pepper",
+      "crf_f1": 0.667
+    },
+    {
+      "raw": "sprinkling Parmigiano-Reggiano",
+      "expected": "parmigiano-reggiano",
+      "heuristic_pred": "sprinkling parmigiano-reggiano",
+      "crf_pred": "sprinkling parmigiano-reggiano",
+      "crf_f1": 0.8
+    },
+    {
+      "raw": "1 tbls Olive Oil",
+      "expected": "olive oil",
+      "heuristic_pred": "tbls olive oil",
+      "crf_pred": "tbls olive oil",
+      "crf_f1": 0.8
+    }
+  ],
+  "semantic_canonicalization": {
+    "num_pairs": 30,
+    "auroc": 0.8527,
+    "mean_positive_similarity": 0.7208,
+    "mean_negative_similarity": 0.4805,
+    "best_threshold": {
+      "threshold": 0.6,
+      "accuracy": 0.8333,
+      "precision": 0.8667,
+      "recall": 0.8125,
+      "f1": 0.8387
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.35,
+        "accuracy": 0.5667,
+        "precision": 0.5556,
+        "recall": 0.9375,
+        "f1": 0.6977
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.5667,
+        "precision": 0.56,
+        "recall": 0.875,
+        "f1": 0.6829
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.7,
+        "precision": 0.6667,
+        "recall": 0.875,
+        "f1": 0.7568
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.7667,
+        "precision": 0.7368,
+        "recall": 0.875,
+        "f1": 0.8
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.7667,
+        "precision": 0.7647,
+        "recall": 0.8125,
+        "f1": 0.7879
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 0.8333,
+        "precision": 0.8667,
+        "recall": 0.8125,
+        "f1": 0.8387
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.8333,
+        "precision": 0.8667,
+        "recall": 0.8125,
+        "f1": 0.8387
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 0.7667,
+        "precision": 0.8462,
+        "recall": 0.6875,
+        "f1": 0.7586
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.8,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 0.7,
+        "precision": 1.0,
+        "recall": 0.4375,
+        "f1": 0.6087
+      },
+      {
+        "threshold": 0.85,
+        "accuracy": 0.5667,
+        "precision": 1.0,
+        "recall": 0.1875,
+        "f1": 0.3158
+      }
+    ],
+    "pair_scores": [
+      {
+        "recipe_term": "tomatoes",
+        "store_term": "roma tomatoes",
+        "is_match": true,
+        "similarity": 0.8041
+      },
+      {
+        "recipe_term": "crushed tomatoes",
+        "store_term": "canned crushed tomatoes",
+        "is_match": true,
+        "similarity": 0.8788
+      },
+      {
+        "recipe_term": "green onion",
+        "store_term": "scallions",
+        "is_match": true,
+        "similarity": 0.3724
+      },
+      {
+        "recipe_term": "yellow onion",
+        "store_term": "onion",
+        "is_match": true,
+        "similarity": 0.8162
+      },
+      {
+        "recipe_term": "red onion",
+        "store_term": "purple onion",
+        "is_match": true,
+        "similarity": 0.7762
+      },
+      {
+        "recipe_term": "garlic",
+        "store_term": "fresh garlic cloves",
+        "is_match": true,
+        "similarity": 0.757
+      },
+      {
+        "recipe_term": "mozzarella cheese",
+        "store_term": "shredded mozzarella",
+        "is_match": true,
+        "similarity": 0.8478
+      },
+      {
+        "recipe_term": "spaghetti",
+        "store_term": "spaghetti pasta box",
+        "is_match": true,
+        "similarity": 0.6962
+      },
+      {
+        "recipe_term": "fresh basil",
+        "store_term": "basil leaves",
+        "is_match": true,
+        "similarity": 0.7577
+      },
+      {
+        "recipe_term": "chickpeas",
+        "store_term": "garbanzo beans",
+        "is_match": true,
+        "similarity": 0.5378
+      },
+      {
+        "recipe_term": "heavy cream",
+        "store_term": "heavy whipping cream",
+        "is_match": true,
+        "similarity": 0.8824
+      },
+      {
+        "recipe_term": "cilantro",
+        "store_term": "fresh coriander leaves",
+        "is_match": true,
+        "similarity": 0.3455
+      },
+      {
+        "recipe_term": "ground beef",
+        "store_term": "minced beef",
+        "is_match": true,
+        "similarity": 0.6638
+      },
+      {
+        "recipe_term": "bell pepper",
+        "store_term": "red bell pepper",
+        "is_match": true,
+        "similarity": 0.8813
+      },
+      {
+        "recipe_term": "olive oil",
+        "store_term": "extra virgin olive oil",
+        "is_match": true,
+        "similarity": 0.8123
+      },
+      {
+        "recipe_term": "all-purpose flour",
+        "store_term": "white wheat flour",
+        "is_match": true,
+        "similarity": 0.7037
+      },
+      {
+        "recipe_term": "tomatoes",
+        "store_term": "red onion",
+        "is_match": false,
+        "similarity": 0.405
+      },
+      {
+        "recipe_term": "garlic",
+        "store_term": "spaghetti noodles",
+        "is_match": false,
+        "similarity": 0.4867
+      },
+      {
+        "recipe_term": "olive oil",
+        "store_term": "fresh basil",
+        "is_match": false,
+        "similarity": 0.4096
+      },
+      {
+        "recipe_term": "milk",
+        "store_term": "almond milk",
+        "is_match": false,
+        "similarity": 0.7171
+      },
+      {
+        "recipe_term": "butter",
+        "store_term": "peanut butter",
+        "is_match": false,
+        "similarity": 0.7363
+      },
+      {
+        "recipe_term": "chicken breast",
+        "store_term": "ground beef",
+        "is_match": false,
+        "similarity": 0.3645
+      },
+      {
+        "recipe_term": "carrot",
+        "store_term": "potato",
+        "is_match": false,
+        "similarity": 0.5958
+      },
+      {
+        "recipe_term": "mozzarella cheese",
+        "store_term": "canned crushed tomatoes",
+        "is_match": false,
+        "similarity": 0.3192
+      },
+      {
+        "recipe_term": "sugar",
+        "store_term": "salt",
+        "is_match": false,
+        "similarity": 0.4463
+      },
+      {
+        "recipe_term": "rice",
+        "store_term": "spaghetti",
+        "is_match": false,
+        "similarity": 0.4482
+      },
+      {
+        "recipe_term": "lemon",
+        "store_term": "orange juice",
+        "is_match": false,
+        "similarity": 0.5189
+      },
+      {
+        "recipe_term": "eggs",
+        "store_term": "eggplant",
+        "is_match": false,
+        "similarity": 0.5823
+      },
+      {
+        "recipe_term": "milk",
+        "store_term": "coconut cream",
+        "is_match": false,
+        "similarity": 0.4864
+      },
+      {
+        "recipe_term": "shrimp",
+        "store_term": "tofu",
+        "is_match": false,
+        "similarity": 0.2102
+      }
+    ]
+  }
+}

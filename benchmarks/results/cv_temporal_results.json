@@ -1,0 +1,144 @@
+{
+  "detection_benchmark": {
+    "num_eval_frames": 18,
+    "closed_set_yolov8s": {
+      "supported_targets": 2,
+      "total_targets": 10,
+      "tp": 4,
+      "fp": 16,
+      "fn": 21,
+      "precision": 0.2,
+      "recall": 0.16,
+      "f1": 0.1778,
+      "mean_latency_ms": 129.68,
+      "fps": 7.7
+    },
+    "open_vocab_yolo_world_v2": {
+      "supported_targets": 10,
+      "total_targets": 10,
+      "conf": 0.12,
+      "tp": 7,
+      "fp": 21,
+      "fn": 18,
+      "precision": 0.25,
+      "recall": 0.28,
+      "f1": 0.2642,
+      "mean_latency_ms": 142.52,
+      "fps": 7.0
+    },
+    "confidence_sweep": [
+      {
+        "conf": 0.06,
+        "tp": 10,
+        "fp": 34,
+        "fn": 15,
+        "precision": 0.2273,
+        "recall": 0.4,
+        "f1": 0.2899
+      },
+      {
+        "conf": 0.09,
+        "tp": 8,
+        "fp": 26,
+        "fn": 17,
+        "precision": 0.2353,
+        "recall": 0.32,
+        "f1": 0.2712
+      },
+      {
+        "conf": 0.12,
+        "tp": 7,
+        "fp": 21,
+        "fn": 18,
+        "precision": 0.25,
+        "recall": 0.28,
+        "f1": 0.2642
+      },
+      {
+        "conf": 0.15,
+        "tp": 7,
+        "fp": 18,
+        "fn": 18,
+        "precision": 0.28,
+        "recall": 0.28,
+        "f1": 0.28
+      },
+      {
+        "conf": 0.2,
+        "tp": 5,
+        "fp": 14,
+        "fn": 20,
+        "precision": 0.2632,
+        "recall": 0.2,
+        "f1": 0.2273
+      },
+      {
+        "conf": 0.25,
+        "tp": 5,
+        "fp": 12,
+        "fn": 20,
+        "precision": 0.2941,
+        "recall": 0.2,
+        "f1": 0.2381
+      }
+    ]
+  },
+  "temporal_benchmark": {
+    "video_path": "data/videos/supermarket_grocery.webm",
+    "total_video_frames": 3427,
+    "sampled_frames": 572,
+    "video_duration_sec": 142.8,
+    "mean_inference_fps_mps": 14.0,
+    "temporal_ablation": [
+      {
+        "temporal_window_N": 1,
+        "interval_recall": 0.5,
+        "intervals_detected": 4,
+        "total_intervals": 8,
+        "mean_latency_sec": 1.55,
+        "total_alert_on_transitions": 24,
+        "flicker_noise_transitions": 20,
+        "tp_alert_frames": 130,
+        "fp_alert_frames": 522,
+        "fp_frames_per_min": 219.34
+      },
+      {
+        "temporal_window_N": 3,
+        "interval_recall": 0.375,
+        "intervals_detected": 3,
+        "total_intervals": 8,
+        "mean_latency_sec": 0.6,
+        "total_alert_on_transitions": 14,
+        "flicker_noise_transitions": 11,
+        "tp_alert_frames": 122,
+        "fp_alert_frames": 518,
+        "fp_frames_per_min": 217.66
+      },
+      {
+        "temporal_window_N": 5,
+        "interval_recall": 0.375,
+        "intervals_detected": 3,
+        "total_intervals": 8,
+        "mean_latency_sec": 1.1,
+        "total_alert_on_transitions": 12,
+        "flicker_noise_transitions": 9,
+        "tp_alert_frames": 116,
+        "fp_alert_frames": 516,
+        "fp_frames_per_min": 216.82
+      },
+      {
+        "temporal_window_N": 7,
+        "interval_recall": 0.375,
+        "intervals_detected": 3,
+        "total_intervals": 8,
+        "mean_latency_sec": 1.6,
+        "total_alert_on_transitions": 12,
+        "flicker_noise_transitions": 9,
+        "tp_alert_frames": 110,
+        "fp_alert_frames": 522,
+        "fp_frames_per_min": 219.34
+      }
+    ],
+    "demo_preview_video": "benchmarks/results/supermarket_demo_preview.mp4"
+  }
+}

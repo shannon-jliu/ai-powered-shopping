@@ -1,0 +1,5 @@
+participant_id,order,condition,recipe_id,completion_time_sec,items_required,items_found,false_positives,lookaway_count,tlx_mental,tlx_physical,tlx_temporal,tlx_performance,tlx_effort,tlx_frustration
+P1,AB,manual,recipe_a,,,,,,
+P1,AB,ai_assisted,recipe_b,,,,,,
+P2,BA,ai_assisted,recipe_a,,,,,,
+P2,BA,manual,recipe_b,,,,,,
