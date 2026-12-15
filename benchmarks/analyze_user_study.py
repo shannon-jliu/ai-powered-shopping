@@ -31,7 +31,11 @@ def analyze(csv_path: str, out_dir: str = "benchmarks/results"):
         sys.exit(1)
 
     df["task_recall"] = df["items_found"] / df["items_required"].clip(lower=1)
-    df["tlx_overall"] = df[TLX_COLS].mean(axis=1)
+    available_tlx = [c for c in TLX_COLS if c in df.columns and df[c].notna().any()]
+    if available_tlx:
+        df["tlx_overall"] = df[available_tlx].mean(axis=1)
+    elif "tlx_overall" not in df.columns:
+        df["tlx_overall"] = np.nan
 
     manual = df[df["condition"] == "manual"].set_index("participant_id")
     ai = df[df["condition"] == "ai_assisted"].set_index("participant_id")
@@ -48,8 +52,9 @@ def analyze(csv_path: str, out_dir: str = "benchmarks/results"):
         ("task_recall", "Task Recall (0-1)"),
         ("false_positives", "Incorrect Items (FP)"),
         ("lookaway_count", "Phone/List Lookaways"),
-        ("tlx_overall", "NASA-TLX Mean (1-20)"),
     ]
+    if df["tlx_overall"].notna().any():
+        metrics.append(("tlx_overall", "Workload Score (TLX)"))
 
     summary = {"num_participants": int(len(common_ids)), "comparisons": {}}
     print(f"\n=== User Study Analysis (N={len(common_ids)} paired participants) ===")
@@ -75,32 +80,35 @@ def analyze(csv_path: str, out_dir: str = "benchmarks/results"):
     with open(json_out, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    # Plot objective metrics & NASA-TLX comparison
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+    # Plot objective metrics & optional workload comparison
+    ncols = 2 if available_tlx else 1
+    fig, axes = plt.subplots(1, ncols, figsize=(6 * ncols, 4.5))
+    ax0 = axes[0] if ncols == 2 else axes
     obj_cols = ["completion_time_sec", "lookaway_count", "false_positives"]
     obj_labels = ["Time (s)", "Lookaways", "False Positives"]
     x = np.arange(len(obj_cols))
     w = 0.34
     m_means = [summary["comparisons"][c]["manual_mean"] for c in obj_cols]
     a_means = [summary["comparisons"][c]["ai_mean"] for c in obj_cols]
-    axes[0].bar(x - w / 2, m_means, w, label="Manual List", color="#94a3b8")
-    axes[0].bar(x + w / 2, a_means, w, label="AI Assistant", color="#2563eb")
-    axes[0].set_xticks(x)
-    axes[0].set_xticklabels(obj_labels)
-    axes[0].set_title(f"Task Performance (N={len(common_ids)})")
-    axes[0].legend()
-    axes[0].grid(axis="y", alpha=0.25)
+    ax0.bar(x - w / 2, m_means, w, label="Manual List", color="#94a3b8")
+    ax0.bar(x + w / 2, a_means, w, label="AI Assistant", color="#2563eb")
+    ax0.set_xticks(x)
+    ax0.set_xticklabels(obj_labels)
+    ax0.set_title(f"Task Performance (N={len(common_ids)})")
+    ax0.legend()
+    ax0.grid(axis="y", alpha=0.25)
 
-    tlx_labels = [c.replace("tlx_", "").capitalize() for c in TLX_COLS]
-    tx = np.arange(len(TLX_COLS))
-    axes[1].bar(tx - w / 2, [manual[c].mean() for c in TLX_COLS], w, label="Manual List", color="#94a3b8")
-    axes[1].bar(tx + w / 2, [ai[c].mean() for c in TLX_COLS], w, label="AI Assistant", color="#16a34a")
-    axes[1].set_xticks(tx)
-    axes[1].set_xticklabels(tlx_labels, rotation=20, ha="right")
-    axes[1].set_ylabel("NASA-TLX Rating")
-    axes[1].set_title("Cognitive Workload Subscales")
-    axes[1].legend()
-    axes[1].grid(axis="y", alpha=0.25)
+    if available_tlx:
+        tlx_labels = [c.replace("tlx_", "").capitalize() for c in available_tlx]
+        tx = np.arange(len(available_tlx))
+        axes[1].bar(tx - w / 2, [manual[c].mean() for c in available_tlx], w, label="Manual List", color="#94a3b8")
+        axes[1].bar(tx + w / 2, [ai[c].mean() for c in available_tlx], w, label="AI Assistant", color="#16a34a")
+        axes[1].set_xticks(tx)
+        axes[1].set_xticklabels(tlx_labels, rotation=20, ha="right")
+        axes[1].set_ylabel("Workload Rating")
+        axes[1].set_title("Cognitive Workload Subscales")
+        axes[1].legend()
+        axes[1].grid(axis="y", alpha=0.25)
 
     plt.tight_layout()
     chart_out = os.path.join(out_dir, "user_study_charts.png")

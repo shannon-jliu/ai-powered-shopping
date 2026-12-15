@@ -53,12 +53,13 @@ ai-powered-shopping/
 │   ├── main.py                      # Main CLI pipeline & telemetry logging
 │   ├── camera.py                    # AVFoundation live stream & offline video replay
 │   ├── recipe_parser.py             # CRF NLP parser, scaling, allergens, MiniLM canonicalizer
-│   ├── detector.py                  # YOLO-World v2 open-vocabulary detector (MPS/CUDA/CPU)
-│   ├── tracker.py                   # Two-stage temporal voting & checklist state tracker
-│   ├── audio.py                     # Rate-limited macOS spoken & chime notifications
-│   └── ui.py                        # OpenCV HUD checklist & bounding-box overlay
-├── tests/                           # Unit tests (13 tests across parser, tracker, audio, replay)
-└── benchmarks/                      # Reproducible NLP, CV/temporal ablation, & user study scripts
+│   ├── detector.py            # YOLO-World v2 open-vocabulary detector (MPS/CUDA/CPU)
+│   ├── ocr.py                 # Background packaging label OCR classifier
+│   ├── tracker.py             # Two-stage temporal voting & checklist state tracker
+│   ├── audio.py               # Rate-limited macOS spoken & chime notifications
+│   └── ui.py                  # OpenCV HUD checklist & bounding-box overlay
+├── tests/                     # Unit tests (18 tests across parser, tracker, audio, replay, OCR)
+└── benchmarks/                # Reproducible NLP, CV/temporal ablation, & user study scripts
 ```
 
 ---
@@ -68,6 +69,7 @@ ai-powered-shopping/
 ### Prerequisites
 - macOS with Python 3.10+ (Apple Silicon MPS supported out of the box)
 - GoPro Hero 8 Black connected via USB-C with the **GoPro Webcam** desktop app running (optional if replaying recorded video via `--video`)
+- Optional: `brew install tesseract` for background packaging label OCR (`src/ocr.py`)
 
 ### Installation
 ```bash
@@ -85,11 +87,11 @@ pip install -r requirements.txt
 # Scan connected cameras
 python -m src.main --scan
 
-# Run live assistant with default pasta recipe
+# Run live assistant with default pasta recipe (use --camera 1 if GoPro is on index 1)
 python -m src.main --camera 0 --recipe recipes/sample_pasta.txt
 
-# Scale recipe to 2x servings and warn on dairy/gluten allergens
-python -m src.main --camera 0 --servings 2 --allergens dairy,gluten
+# Scale recipe to 2x servings, warn on dairy/gluten, and pre-skip items already at home
+python -m src.main --camera 0 --servings 2 --allergens dairy,gluten --skip "garlic,olive oil"
 ```
 
 ### Offline Video Replay & Telemetry Mode
@@ -99,7 +101,9 @@ python -m src.main --video path/to/shopping.mp4 --conf 0.12 --frames 3 --log-eve
 
 **Interactive Controls:**
 - `SPACE` or `c`: Confirm currently spotted (`[SPOTTED]`) items into your cart (`[IN CART]`)
-- `1`–`9`: Manually check or uncheck any checklist item
+- `1`–`9`: Manually toggle checklist item in/out of cart
+- `x` (or `s`) then `1`–`9`: Mark/unmark item as **Don't Need** (`[-]`)
+- `d`: Immediately mark currently `[SPOTTED]` item as **Don't Need**
 - `q` or `ESC`: Quit and print the shopping session summary
 
 ---
@@ -113,8 +117,11 @@ python -m unittest discover -s tests -v
 # Run 50-recipe NLP + semantic canonicalization benchmark
 python -m benchmarks.eval_nlp
 
-# Run CV + temporal voting ablation benchmark
+# Run CV + temporal voting ablation benchmark (YOLOv8s vs OWL-ViT vs YOLO-World v2)
 python -m benchmarks.eval_cv_temporal
+
+# Run Vision-Only vs. Vision + Packaging OCR benchmark
+python -m benchmarks.eval_ocr
 
 # Analyze A/B user study & NASA-TLX results from CSV
 python -m benchmarks.analyze_user_study --csv benchmarks/user_study_template.csv

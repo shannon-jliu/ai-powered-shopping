@@ -19,6 +19,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
+from transformers import OwlViTForObjectDetection, OwlViTProcessor
 from ultralytics import YOLO
 
 from src.detector import YOLOWorldDetector
@@ -193,6 +195,40 @@ def eval_closed_vs_open(samples: List[Tuple[str, np.ndarray, Set[str]]]) -> Dict
             "precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4),
         })
 
+    # 3. Open-Vocabulary OWL-ViT baseline (CPU fallback because Apple MPS rejects float64 in OwlViTClassPredictionHead)
+    owl_proc = OwlViTProcessor.from_pretrained("google/owlvit-base-patch32", local_files_only=True)
+    owl_model = OwlViTForObjectDetection.from_pretrained("google/owlvit-base-patch32", local_files_only=True).eval()
+    owl_queries = [f"a photo of {t}" for t in target_names]
+
+    # Warmup 1 pass
+    w_img = Image.fromarray(cv2.cvtColor(samples[0][1], cv2.COLOR_BGR2RGB))
+    with torch.no_grad():
+        owl_inputs = owl_proc(text=[owl_queries], images=w_img, return_tensors="pt")
+        owl_model(**owl_inputs)
+
+    owl_tp = owl_fp = owl_fn = 0
+    owl_times = []
+    for _, frame, gold in samples:
+        pil_img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            inputs = owl_proc(text=[owl_queries], images=pil_img, return_tensors="pt")
+            outputs = owl_model(**inputs)
+            res = owl_proc.post_process_object_detection(
+                outputs=outputs,
+                target_sizes=torch.tensor([pil_img.size[::-1]]),
+                threshold=0.10,
+            )[0]
+        owl_times.append(time.perf_counter() - t0)
+        preds = {target_names[int(lbl.item())] for lbl in res["labels"]}
+        owl_tp += len(preds & gold)
+        owl_fp += len(preds - gold)
+        owl_fn += len(gold - preds)
+
+    owl_p = owl_tp / max(owl_tp + owl_fp, 1)
+    owl_r = owl_tp / max(owl_tp + owl_fn, 1)
+    owl_f1 = (2 * owl_p * owl_r / (owl_p + owl_r)) if (owl_p + owl_r) > 0 else 0.0
+
     coco_p = coco_tp / max(coco_tp + coco_fp, 1)
     coco_r = coco_tp / max(coco_tp + coco_fn, 1)
     coco_f1 = (2 * coco_p * coco_r / (coco_p + coco_r)) if (coco_p + coco_r) > 0 else 0.0
@@ -209,6 +245,17 @@ def eval_closed_vs_open(samples: List[Tuple[str, np.ndarray, Set[str]]]) -> Dict
             "f1": round(coco_f1, 4),
             "mean_latency_ms": round(float(np.mean(coco_times) * 1000), 2),
             "fps": round(float(1.0 / np.mean(coco_times)), 1),
+        },
+        "open_vocab_owlvit_cpu": {
+            "supported_targets": len(target_names),
+            "total_targets": len(target_names),
+            "conf": 0.10,
+            "tp": owl_tp, "fp": owl_fp, "fn": owl_fn,
+            "precision": round(owl_p, 4),
+            "recall": round(owl_r, 4),
+            "f1": round(owl_f1, 4),
+            "mean_latency_ms": round(float(np.mean(owl_times) * 1000), 2),
+            "fps": round(float(1.0 / np.mean(owl_times)), 1),
         },
         "open_vocab_yolo_world_v2": {
             "supported_targets": len(target_names),
@@ -356,27 +403,30 @@ def _render_demo_preview(out_path: str, detector: YOLOWorldDetector, start_frame
 def plot_cv_charts(det_res: Dict, temp_res: Dict, out_path: str):
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
 
-    # 1. Closed-Set vs. Open-Vocabulary Bar Chart
+    # 1. Closed-Set vs. OWL-ViT vs. Open-Vocabulary YOLO-World v2 Bar Chart
     c = det_res["closed_set_yolov8s"]
+    owl = det_res["open_vocab_owlvit_cpu"]
     o = det_res["open_vocab_yolo_world_v2"]
     labels = ["Precision", "Recall", "F1 Score"]
     c_vals = [c["precision"] * 100, c["recall"] * 100, c["f1"] * 100]
+    owl_vals = [owl["precision"] * 100, owl["recall"] * 100, owl["f1"] * 100]
     o_vals = [o["precision"] * 100, o["recall"] * 100, o["f1"] * 100]
     x = np.arange(len(labels))
-    w = 0.34
-    b1 = axes[0].bar(x - w / 2, c_vals, w, label=f"Closed YOLOv8s ({c['fps']} FPS)", color="#94a3b8")
-    b2 = axes[0].bar(x + w / 2, o_vals, w, label=f"YOLO-World v2 ({o['fps']} FPS)", color="#2563eb")
+    w = 0.25
+    b1 = axes[0].bar(x - w, c_vals, w, label=f"Closed YOLOv8s ({c['fps']} FPS)", color="#94a3b8")
+    b2 = axes[0].bar(x, owl_vals, w, label=f"OWL-ViT CPU ({owl['fps']} FPS)", color="#f59e0b")
+    b3 = axes[0].bar(x + w, o_vals, w, label=f"YOLO-World v2 ({o['fps']} FPS)", color="#2563eb")
     axes[0].set_ylim(0, 108)
     axes[0].set_ylabel("Score (%)")
-    axes[0].set_title(f"Closed-Set vs. Open-Vocab (n={det_res['num_eval_frames']})")
+    axes[0].set_title(f"Detector Architecture Comparison (n={det_res['num_eval_frames']})")
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(labels)
-    axes[0].legend(fontsize=8)
+    axes[0].legend(fontsize=7.5)
     axes[0].grid(axis="y", alpha=0.25)
-    for bar in list(b1) + list(b2):
+    for bar in list(b1) + list(b2) + list(b3):
         val = bar.get_height()
-        axes[0].annotate(f"{val:.1f}%", (bar.get_x() + bar.get_width() / 2, val + 1.5),
-                         ha="center", va="bottom", fontsize=8)
+        axes[0].annotate(f"{val:.0f}%", (bar.get_x() + bar.get_width() / 2, val + 1.5),
+                         ha="center", va="bottom", fontsize=7.5)
 
     # 2. Confidence Threshold Sweep
     sw = det_res["confidence_sweep"]
@@ -429,10 +479,12 @@ def main():
     chart_path = "benchmarks/results/cv_temporal_charts.png"
     plot_cv_charts(det_res, temp_res, chart_path)
 
-    print("\n=== Closed-Set vs. Open-Vocabulary Detection ===")
+    print("\n=== Closed-Set vs. OWL-ViT vs. Open-Vocabulary YOLO-World v2 ===")
     c = det_res["closed_set_yolov8s"]
+    owl = det_res["open_vocab_owlvit_cpu"]
     o = det_res["open_vocab_yolo_world_v2"]
     print(f"  Closed-Set YOLOv8s | Cov: {c['supported_targets']}/{c['total_targets']} | P={c['precision']*100:.1f}% R={c['recall']*100:.1f}% F1={c['f1']*100:.1f}% | {c['fps']} FPS")
+    print(f"  OWL-ViT (CPU)      | Cov: {owl['supported_targets']}/{owl['total_targets']} | P={owl['precision']*100:.1f}% R={owl['recall']*100:.1f}% F1={owl['f1']*100:.1f}% | {owl['fps']} FPS")
     print(f"  YOLO-World v2      | Cov: {o['supported_targets']}/{o['total_targets']} | P={o['precision']*100:.1f}% R={o['recall']*100:.1f}% F1={o['f1']*100:.1f}% | {o['fps']} FPS")
 
     print("\n=== Temporal Voting Ablation (142.8s Supermarket Video) ===")

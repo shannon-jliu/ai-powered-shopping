@@ -1,0 +1,126 @@
+{
+  "num_samples": 8,
+  "mean_ocr_latency_ms": 266.0,
+  "vision_only": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.1667,
+    "f1": 0.2857
+  },
+  "vision_plus_ocr": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8333,
+    "f1": 0.9091
+  },
+  "samples": [
+    {
+      "id": "real_mozzarella_pouch",
+      "kind": "real_photo",
+      "gold": [
+        "mozzarella cheese"
+      ],
+      "vision_preds": [],
+      "ocr_preds": [],
+      "fused_preds": [],
+      "ocr_latency_ms": 659.1
+    },
+    {
+      "id": "real_olive_oil_bottle",
+      "kind": "real_photo",
+      "gold": [
+        "olive oil"
+      ],
+      "vision_preds": [
+        "olive oil"
+      ],
+      "ocr_preds": [],
+      "fused_preds": [
+        "olive oil"
+      ],
+      "ocr_latency_ms": 598.1
+    },
+    {
+      "id": "label_mozzarella",
+      "kind": "printed_label",
+      "gold": [
+        "mozzarella cheese"
+      ],
+      "vision_preds": [],
+      "ocr_preds": [
+        "mozzarella cheese"
+      ],
+      "fused_preds": [
+        "mozzarella cheese"
+      ],
+      "ocr_latency_ms": 152.7
+    },
+    {
+      "id": "label_crushed_tomatoes",
+      "kind": "printed_label",
+      "gold": [
+        "crushed tomatoes"
+      ],
+      "vision_preds": [],
+      "ocr_preds": [
+        "crushed tomatoes"
+      ],
+      "fused_preds": [
+        "crushed tomatoes"
+      ],
+      "ocr_latency_ms": 142.3
+    },
+    {
+      "id": "label_spaghetti",
+      "kind": "printed_label",
+      "gold": [
+        "spaghetti"
+      ],
+      "vision_preds": [],
+      "ocr_preds": [
+        "spaghetti"
+      ],
+      "fused_preds": [
+        "spaghetti"
+      ],
+      "ocr_latency_ms": 139.9
+    },
+    {
+      "id": "label_olive_oil",
+      "kind": "printed_label",
+      "gold": [
+        "olive oil"
+      ],
+      "vision_preds": [],
+      "ocr_preds": [
+        "olive oil"
+      ],
+      "fused_preds": [
+        "olive oil"
+      ],
+      "ocr_latency_ms": 141.8
+    },
+    {
+      "id": "neg_cheddar_cheese",
+      "kind": "printed_label",
+      "gold": [],
+      "vision_preds": [],
+      "ocr_preds": [],
+      "fused_preds": [],
+      "ocr_latency_ms": 152.2
+    },
+    {
+      "id": "neg_apple_juice",
+      "kind": "printed_label",
+      "gold": [],
+      "vision_preds": [],
+      "ocr_preds": [],
+      "fused_preds": [],
+      "ocr_latency_ms": 142.1
+    }
+  ]
+}
