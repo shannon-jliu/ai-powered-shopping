@@ -84,7 +84,13 @@ def list_available_cameras(max_devices: int = 4):
     for i in range(max_devices):
         cap = cv2.VideoCapture(i, cv2.CAP_AVFOUNDATION)
         if cap.isOpened():
-            ret, frame = cap.read()
+            # Virtual cameras (such as GoPro Webcam) can take 2-4 reads to deliver a frame
+            frame = None
+            ret = False
+            for _ in range(4):
+                ret, frame = cap.read()
+                if ret and frame is not None:
+                    break
             if ret and frame is not None:
                 h, w = frame.shape[:2]
                 print(f" -> Device {i}: ACTIVE ({w}x{h})")
