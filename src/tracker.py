@@ -19,6 +19,7 @@ class ChecklistItem:
     quantity: Optional[str] = None
     unit: Optional[str] = None
     found: bool = False              # True when user has placed item in cart
+    skipped: bool = False            # True when shopper doesn't need / already has item
     in_view: bool = False            # True when camera currently sees item on shelf
     consecutive_frames: int = 0
     confirmed_at: Optional[float] = None
@@ -89,6 +90,12 @@ class ChecklistTracker:
         newly_spotted = []
 
         for key, item in self.items.items():
+            # Already in cart or marked don't-need: suppress shelf alerts and audio cues
+            if item.found or item.skipped:
+                item.in_view = False
+                item.consecutive_frames = 0
+                continue
+
             matched_alias = None
             for d in detected_set:
                 if key in d or d in key:
@@ -125,19 +132,67 @@ class ChecklistTracker:
             item = self.item_list[index_1_based - 1]
             item.found = not item.found
             item.confirmed_at = time.time() if item.found else None
+            if item.found:
+                item.skipped = False
+                item.in_view = False
+                item.consecutive_frames = 0
             status = "IN CART [X]" if item.found else "UNCHECKED [ ]"
             print(f" [User Action] Item #{index_1_based} '{item.name}' set to: {status}")
             return item.name
         return None
+
+    def toggle_skip_item(self, index_1_based: int) -> Optional[str]:
+        """Toggles the don't-need / skipped status of the item at the given 1-based index."""
+        if 1 <= index_1_based <= len(self.item_list):
+            item = self.item_list[index_1_based - 1]
+            item.skipped = not item.skipped
+            if item.skipped:
+                item.found = False
+                item.confirmed_at = None
+                item.in_view = False
+                item.consecutive_frames = 0
+            status = "DON'T NEED [-]" if item.skipped else "NEEDED [ ]"
+            print(f" [User Action] Item #{index_1_based} '{item.name}' set to: {status}")
+            return item.name
+        return None
+
+    def skip_spotted(self) -> List[str]:
+        """Marks any currently spotted shelf item as don't-need / skipped."""
+        skipped = []
+        for item in self.item_list:
+            if item.in_view and not item.found and not item.skipped:
+                item.skipped = True
+                item.in_view = False
+                item.consecutive_frames = 0
+                skipped.append(item.name)
+                print(f" [User Action] '{item.name.upper()}' marked DON'T NEED [-]")
+        return skipped
+
+    def mark_skipped_by_names(self, skip_terms: List[str]) -> List[str]:
+        """Pre-marks matching checklist items as don't-need / skipped."""
+        marked = []
+        terms = [t.strip().lower() for t in skip_terms if t.strip()]
+        if not terms:
+            return marked
+        for item in self.item_list:
+            if any(term in item.name or item.name in term for term in terms):
+                item.skipped = True
+                item.found = False
+                item.in_view = False
+                item.consecutive_frames = 0
+                marked.append(item.name)
+        return marked
 
     def confirm_spotted_to_cart(self) -> List[str]:
         """Adds any item currently in view on the shelf into the cart."""
         confirmed = []
         now = time.time()
         for item in self.item_list:
-            if item.in_view and not item.found:
+            if item.in_view and not item.found and not item.skipped:
                 item.found = True
                 item.confirmed_at = now
+                item.in_view = False
+                item.consecutive_frames = 0
                 confirmed.append(item.name)
                 print(f" >>> [CART UPDATE] '{item.name.upper()}' added to cart! <<<")
         return confirmed
@@ -146,13 +201,18 @@ class ChecklistTracker:
         """Returns overall checklist progress."""
         total = len(self.items)
         found = sum(1 for item in self.items.values() if item.found)
-        in_view_count = sum(1 for item in self.items.values() if item.in_view and not item.found)
+        skipped = sum(1 for item in self.items.values() if item.skipped)
+        in_view_count = sum(
+            1 for item in self.items.values() if item.in_view and not item.found and not item.skipped
+        )
+        remaining = max(0, total - found - skipped)
         return {
             "total": total,
             "found": found,
+            "skipped": skipped,
             "in_view": in_view_count,
-            "remaining": total - found,
-            "is_complete": (found == total) and total > 0
+            "remaining": remaining,
+            "is_complete": (remaining == 0) and total > 0,
         }
 
     def get_items(self) -> List[ChecklistItem]:

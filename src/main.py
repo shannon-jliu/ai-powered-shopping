@@ -19,6 +19,7 @@ from src.audio import AudioNotifier
 from src.camera import FreshFrameGrabber, list_available_cameras
 from src.recipe_parser import parse_recipe_text, load_recipe_file
 from src.detector import YOLOWorldDetector
+from src.ocr import PackagingOCRClassifier
 from src.tracker import ChecklistTracker
 from src.ui import draw_hud
 
@@ -72,6 +73,12 @@ def parse_args():
         help="Omit ingredients matching --allergens instead of flagging them"
     )
     parser.add_argument(
+        "--skip",
+        type=str,
+        default="",
+        help="Comma-separated items you already have / don't need (e.g., 'garlic,basil')"
+    )
+    parser.add_argument(
         "--model",
         type=str,
         default="yolov8s-worldv2.pt",
@@ -106,6 +113,11 @@ def parse_args():
         "--no-display",
         action="store_true",
         help="Run without opening the OpenCV GUI window (for headless evaluation)"
+    )
+    parser.add_argument(
+        "--no-ocr",
+        action="store_true",
+        help="Disable background packaging label OCR text matching"
     )
     parser.add_argument(
         "--scan",
@@ -167,14 +179,29 @@ def main():
         qty_label = f" ({qty_str})" if qty_str else ""
         print(f"  {idx}. {item.name}{qty_label}{allergen_note} (from: '{item.raw_text}')")
 
-    # 3. Initialize Temporal Tracker & Audio Feedback
+    # 3. Initialize Temporal Tracker, Audio Feedback & Packaging OCR
     tracker = ChecklistTracker(ingredients, confirmation_threshold=args.frames)
+    skip_terms = [s.strip().lower() for s in args.skip.split(",") if s.strip()]
+    if skip_terms:
+        pre_skipped = tracker.mark_skipped_by_names(skip_terms)
+        if pre_skipped:
+            print(f"[Main] Pre-marked as DON'T NEED: {pre_skipped}")
     audio = AudioNotifier(mode=args.audio)
+    ocr = None
+    if not args.no_ocr:
+        ocr = PackagingOCRClassifier(
+            [(item.name, item.aliases) for item in tracker.get_items()],
+            interval_sec=0.35,
+        )
+        if ocr.enabled:
+            print("[Main] Packaging OCR label matching enabled (background thread).")
 
     # 4. Expand Visual Prompts with Food Synonyms / Packaging Aliases
     all_prompts = []
     seen = set()
     for item in tracker.get_items():
+        if item.skipped:
+            continue
         for alias in [item.name] + getattr(item, "aliases", []):
             if alias not in seen:
                 all_prompts.append(alias)
@@ -215,6 +242,7 @@ def main():
     fps = 0.0
     frame_idx = 0
     telemetry_events = []
+    skip_mode = False
 
     window_name = "AI-Powered Grocery Shopping Assistant (CS 4701)"
     if not args.no_display:
@@ -237,13 +265,24 @@ def main():
             fps = instant_fps if frame_idx == 1 else (0.85 * fps + 0.15 * instant_fps)
             prev_time = curr_time
 
-            # Run open-vocabulary detection
+            # Run open-vocabulary visual detection + async packaging OCR
             detections = detector.detect(frame)
             if detections:
                 summary_str = ", ".join([f"{d['name']} ({d['confidence']:.2f})" for d in detections])
                 print(f"[Vision] Frame {frame_idx}: {summary_str}", flush=True)
 
             detected_names = [d["name"] for d in detections]
+            if ocr is not None and ocr.enabled:
+                ocr_matches, _ = ocr.submit_and_poll(frame)
+                active_ocr = [
+                    m for m in ocr_matches
+                    if m in tracker.items and not tracker.items[m].found and not tracker.items[m].skipped
+                ]
+                if active_ocr:
+                    for m in active_ocr:
+                        if m not in detected_names:
+                            detected_names.append(m)
+                    print(f"[OCR] Frame {frame_idx}: Label matched {active_ocr}", flush=True)
 
             # Update temporal voting state & shelf alerts
             newly_spotted = tracker.update(detected_names)
@@ -259,24 +298,37 @@ def main():
                     detections=detections,
                     tracker=tracker,
                     fps=fps,
-                    confirmation_threshold=args.frames
+                    confirmation_threshold=args.frames,
+                    skip_mode=skip_mode,
                 )
                 cv2.imshow(window_name, display_frame)
 
                 key = cv2.waitKey(1) & 0xFF
-                if key == ord('q') or key == 27:  # 'q' or ESC
-                    print("[Main] User requested exit.")
-                    break
-                elif ord('1') <= key <= ord('9'):
-                    item_idx = key - ord('0')
-                    tracker.toggle_item(item_idx)
-                elif key == ord(' ') or key == ord('c'):
-                    confirmed_this_frame = tracker.confirm_spotted_to_cart()
-                    if confirmed_this_frame:
-                        audio.confirm_cart(
-                            confirmed_this_frame,
-                            remaining=tracker.get_summary()["remaining"],
-                        )
+                if skip_mode:
+                    if ord('1') <= key <= ord('9'):
+                        tracker.toggle_skip_item(key - ord('0'))
+                    elif key == ord('q'):
+                        print("[Main] User requested exit.")
+                        break
+                    skip_mode = False
+                else:
+                    if key == ord('q') or key == 27:  # 'q' or ESC
+                        print("[Main] User requested exit.")
+                        break
+                    elif key == ord('x') or key == ord('s'):
+                        skip_mode = True
+                    elif key == ord('d'):
+                        tracker.skip_spotted()
+                    elif ord('1') <= key <= ord('9'):
+                        item_idx = key - ord('0')
+                        tracker.toggle_item(item_idx)
+                    elif key == ord(' ') or key == ord('c'):
+                        confirmed_this_frame = tracker.confirm_spotted_to_cart()
+                        if confirmed_this_frame:
+                            audio.confirm_cart(
+                                confirmed_this_frame,
+                                remaining=tracker.get_summary()["remaining"],
+                            )
 
             if args.log_events and (detections or newly_spotted or confirmed_this_frame):
                 video_ts = (
@@ -300,6 +352,8 @@ def main():
         print("\n[Main] Interrupted by user.")
 
     finally:
+        if ocr is not None:
+            ocr.close()
         grabber.release()
         if not args.no_display:
             cv2.destroyAllWindows()
@@ -333,6 +387,7 @@ def main():
                         "allergens": item.allergens,
                         "in_view": item.in_view,
                         "found": item.found,
+                        "skipped": item.skipped,
                     }
                     for item in tracker.get_items()
                 ],
@@ -349,10 +404,16 @@ def main():
         print(f"Frames Processed:  {frame_idx} ({avg_fps:.1f} FPS avg)")
         print(f"Total Ingredients: {summary['total']}")
         print(f"Found / In Cart:   {summary['found']}")
-        print(f"Remaining:         {summary['remaining']}")
+        print(f"Don't Need / Skip: {summary.get('skipped', 0)}")
+        print(f"Remaining Needed:  {summary['remaining']}")
         print("--------------------------------------------------")
         for item in tracker.get_items():
-            status = "[FOUND]" if item.found else "[MISSING]"
+            if item.found:
+                status = "[FOUND]"
+            elif item.skipped:
+                status = "[SKIPPED]"
+            else:
+                status = "[MISSING]"
             print(f" {status:9} {item.name}")
         print("==================================================\n")
 

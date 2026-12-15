@@ -67,6 +67,55 @@ class TestChecklistTracker(unittest.TestCase):
             self.tracker.update([])
         self.assertFalse(self.tracker.items["onion"].in_view)
 
+    def test_confirmed_cart_item_not_reannounced(self):
+        # Reach spotted threshold and confirm into cart
+        for _ in range(3):
+            self.tracker.update(["onion"])
+        self.assertEqual(self.tracker.confirm_spotted_to_cart(), ["onion"])
+        self.assertTrue(self.tracker.items["onion"].found)
+        self.assertFalse(self.tracker.items["onion"].in_view)
+
+        # Leave view and re-enter view: should NOT trigger newly_spotted again
+        self.tracker.update([])
+        for _ in range(4):
+            newly = self.tracker.update(["onion"])
+            self.assertEqual(newly, [])
+            self.assertFalse(self.tracker.items["onion"].in_view)
+
+        # Unchecking restores shelf alerting
+        self.tracker.toggle_item(1)
+        self.assertFalse(self.tracker.items["onion"].found)
+        for _ in range(2):
+            self.assertEqual(self.tracker.update(["onion"]), [])
+        self.assertEqual(self.tracker.update(["onion"]), ["onion"])
+
+    def test_dont_need_skip_controls(self):
+        # Skip item #1 ("onion") manually -> suppresses alerts and updates remaining
+        self.tracker.toggle_skip_item(1)
+        self.assertTrue(self.tracker.items["onion"].skipped)
+        for _ in range(4):
+            self.assertEqual(self.tracker.update(["onion"]), [])
+
+        summary = self.tracker.get_summary()
+        self.assertEqual(summary["skipped"], 1)
+        self.assertEqual(summary["remaining"], 1)
+        self.assertFalse(summary["is_complete"])
+
+        # Spot item #2 ("tomatoes") and dismiss via skip_spotted() -> completes list
+        for _ in range(3):
+            self.tracker.update(["tomatoes"])
+        self.assertEqual(self.tracker.skip_spotted(), ["tomatoes"])
+        summary = self.tracker.get_summary()
+        self.assertEqual(summary["skipped"], 2)
+        self.assertEqual(summary["remaining"], 0)
+        self.assertTrue(summary["is_complete"])
+
+        # Unskip item #1 and verify pre-skip helper by name
+        self.tracker.toggle_skip_item(1)
+        self.assertFalse(self.tracker.items["onion"].skipped)
+        self.assertEqual(self.tracker.mark_skipped_by_names(["onion"]), ["onion"])
+        self.assertTrue(self.tracker.items["onion"].skipped)
+
 
 if __name__ == "__main__":
     unittest.main()
