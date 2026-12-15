@@ -59,7 +59,7 @@ ai-powered-shopping/
 │   ├── audio.py               # Rate-limited macOS spoken & chime notifications
 │   └── ui.py                  # OpenCV HUD checklist & bounding-box overlay
 ├── tests/                     # Unit tests (18 tests across parser, tracker, audio, replay, OCR)
-└── benchmarks/                # Reproducible NLP, CV/temporal ablation, & user study scripts
+└── benchmarks/                # Reproducible NLP, CV/temporal ablation, & OCR benchmark scripts
 ```
 
 ---
@@ -122,7 +122,4 @@ python -m benchmarks.eval_cv_temporal
 
 # Run Vision-Only vs. Vision + Packaging OCR benchmark
 python -m benchmarks.eval_ocr
-
-# Analyze A/B user study & NASA-TLX results from CSV
-python -m benchmarks.analyze_user_study --csv benchmarks/user_study_template.csv
 ```
