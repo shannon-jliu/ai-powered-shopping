@@ -230,8 +230,8 @@ def parse_recipe_text(
 
 
 COMMON_FOOD_ALIASES = {
-    "crushed tomatoes": ["canned crushed tomatoes", "canned tomatoes", "jar of tomato sauce", "tomato sauce jar", "crushed tomatoes"],
-    "tomato sauce": ["jar of tomato sauce", "tomato sauce jar", "canned tomatoes"],
+    "crushed tomatoes": ["canned crushed tomatoes", "canned tomatoes", "marinara pasta sauce jar", "tomato sauce glass jar", "crushed tomatoes"],
+    "tomato sauce": ["tomato sauce glass jar", "marinara pasta sauce jar", "canned tomatoes"],
     "tomatoes": ["fresh tomatoes", "red tomato", "canned tomatoes", "roma tomatoes"],
     "red onion": ["red onion", "purple onion", "whole red onion"],
     "yellow onion": ["yellow onion", "whole onion"],

@@ -66,6 +66,17 @@ def match_text_to_targets(
 
     for canon_name, aliases in target_items:
         phrases = [canon_name.lower().strip()] + [a.lower().strip() for a in aliases]
+        # Avoid matching a pasta/spaghetti target against a jar of pasta/spaghetti sauce
+        allows_sauce = any("sauce" in p for p in phrases)
+        target_text = normalized if allows_sauce else re.sub(
+            r"\b(?:spaghetti|pasta)\s+sauce\b|\bsauce\s+(?:for|with)\s+(?:spaghetti|pasta)\b",
+            " ",
+            normalized,
+        )
+        target_text = " ".join(target_text.split())
+        if len(target_text) < 3:
+            continue
+        target_words = target_text.split()
         hit = False
 
         for phrase in phrases:
@@ -74,20 +85,18 @@ def match_text_to_targets(
                 continue
 
             # 1. Exact full-phrase match inside OCR text (highest precision)
-            if re.search(rf"\b{re.escape(p_clean)}\b", normalized):
+            if re.search(rf"\b{re.escape(p_clean)}\b", target_text):
                 hit = True
                 break
 
-            # 2. Distinctive keyword token or high-confidence fuzzy match
+            # 2. Distinctive keyword tokens only; never fall back to single generic words like "pasta"
             sig_tokens = [t for t in p_clean.split() if t not in _GENERIC_WORDS and len(t) >= 4]
-            if not sig_tokens:
-                sig_tokens = [t for t in p_clean.split() if len(t) >= 4]
 
             # Require all distinctive tokens if multi-word distinctive phrase (e.g. "mozzarella", "spaghetti", "tomatoes")
             if sig_tokens and all(
                 any(
                     tok == w or (len(tok) >= 6 and len(w) >= 5 and SequenceMatcher(None, tok, w).ratio() >= fuzzy_threshold)
-                    for w in words
+                    for w in target_words
                 )
                 for tok in sig_tokens
             ):
@@ -100,6 +109,32 @@ def match_text_to_targets(
     return matched
 
 
+_CONTRADICTING_LABELS = {
+    "peanut", "peanuts", "butter", "creamy", "crunchy", "spread",
+    "jif", "skippy", "peter", "teddie", "smuckers", "nutella",
+    "almond", "cashew", "hazelnut", "nut",
+    "mayonnaise", "mayo", "mustard", "ketchup", "honey", "jam", "jelly",
+    "pickles", "salsa", "coffee", "tea", "yogurt", "oatmeal", "cereal", "soda",
+}
+
+
+def find_contradicting_words(ocr_text: str, target_names: Sequence[str]) -> List[str]:
+    """
+    Returns non-target retail product words seen in OCR text (e.g., 'peanut', 'butter')
+    so visually similar containers like a peanut butter jar do not trigger false alerts.
+    """
+    normalized = " ".join(re.sub(r"[^a-z0-9\s]", " ", ocr_text.lower()).split())
+    if not normalized:
+        return []
+    ocr_words = set(normalized.split())
+    target_tokens = {
+        tok
+        for name in target_names
+        for tok in re.sub(r"[^a-z0-9\s]", " ", name.lower()).split()
+    }
+    return sorted((_CONTRADICTING_LABELS - target_tokens) & ocr_words)
+
+
 class PackagingOCRClassifier:
     """
     Runs non-blocking background OCR over video frames at a capped cadence so
@@ -110,10 +145,12 @@ class PackagingOCRClassifier:
         self,
         target_items: Sequence[Tuple[str, List[str]]],
         interval_sec: float = 0.35,
+        text_ttl_sec: float = 1.2,
         runner: Optional[Callable[[bytes], str]] = None,
     ):
         self.target_items = list(target_items)
         self.interval_sec = interval_sec
+        self.text_ttl_sec = text_ttl_sec
         self._runner = runner
         self._tesseract_bin = None if runner is not None else _find_tesseract()
         self.enabled = (self._runner is not None) or (self._tesseract_bin is not None)
@@ -122,6 +159,7 @@ class PackagingOCRClassifier:
         self._pending_frame: Optional[np.ndarray] = None
         self._latest_matches: List[str] = []
         self._latest_text: str = ""
+        self._latest_text_at: float = 0.0
         self._last_submitted_at: float = 0.0
         self._stop_event = threading.Event()
         self._wake_event = threading.Event()
@@ -167,10 +205,17 @@ class PackagingOCRClassifier:
                 continue
 
             text = self._run_ocr_sync(frame)
+            cleaned_text = " ".join(text.split())
             matches = match_text_to_targets(text, self.target_items)
+            now = time.time()
             with self._lock:
-                self._latest_text = " ".join(text.split())
-                self._latest_matches = matches
+                # Retain the last readable label briefly so 1 blurry glare frame
+                # does not immediately un-suppress a contradicting package label.
+                if cleaned_text or (now - self._latest_text_at) > self.text_ttl_sec:
+                    self._latest_text = cleaned_text
+                    self._latest_matches = matches
+                    if cleaned_text:
+                        self._latest_text_at = now
 
     def submit_and_poll(self, frame: np.ndarray) -> Tuple[List[str], str]:
         """
