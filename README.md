@@ -58,7 +58,7 @@ ai-powered-shopping/
 │   ├── tracker.py             # Two-stage temporal voting & checklist state tracker
 │   ├── audio.py               # Rate-limited macOS spoken & chime notifications
 │   └── ui.py                  # OpenCV HUD checklist & bounding-box overlay
-├── tests/                     # Unit tests (18 tests across parser, tracker, audio, replay, OCR)
+├── tests/                     # Unit tests (24 tests across parser, tracker, detector, audio, replay, OCR)
 └── benchmarks/                # Reproducible NLP, CV/temporal ablation, & OCR benchmark scripts
 ```
 

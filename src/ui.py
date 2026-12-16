@@ -81,12 +81,13 @@ def draw_hud(
         (tw, th), baseline = cv2.getTextSize(label, font, font_scale, thickness)
         
         y_text = max(y1 - 6, th + 6)
-        cv2.rectangle(frame, (x1, y_text - th - 4), (x1 + tw + 6, y_text + 4), box_color, -1)
-        cv2.putText(frame, label, (x1 + 3, y_text - 2), font, font_scale, (0, 0, 0), thickness)
+        x_pill = max(0, min(x1, w - tw - 8))
+        cv2.rectangle(frame, (x_pill, y_text - th - 4), (x_pill + tw + 6, y_text + 4), box_color, -1)
+        cv2.putText(frame, label, (x_pill + 3, y_text - 2), font, font_scale, (0, 0, 0), thickness)
 
     # 2. Draw Semi-Transparent Sidebar for Checklist HUD
     scale = max(0.65, min(1.0, w / 1920.0))
-    sidebar_w = min(w - 30, int(650 * scale))
+    sidebar_w = min(w - 30, int(720 * scale))
     row_h = int(46 * scale)
     header_h = int(120 * scale)
     sidebar_h = min(h - int(130 * scale), header_h + row_h * len(items) + 12)

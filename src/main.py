@@ -19,7 +19,7 @@ from src.audio import AudioNotifier
 from src.camera import FreshFrameGrabber, list_available_cameras
 from src.recipe_parser import parse_recipe_text, load_recipe_file
 from src.detector import YOLOWorldDetector
-from src.ocr import PackagingOCRClassifier
+from src.ocr import PackagingOCRClassifier, find_contradicting_words
 from src.tracker import ChecklistTracker
 from src.ui import draw_hud
 
@@ -94,7 +94,19 @@ def parse_args():
         "--frames",
         type=int,
         default=3,
-        help="Consecutive frames required to confirm an ingredient (default: 3)"
+        help="Consecutive detection frames required to confirm an ingredient (default: 3)"
+    )
+    parser.add_argument(
+        "--imgsz",
+        type=int,
+        default=416,
+        help="YOLO-World inference resolution (default: 416)"
+    )
+    parser.add_argument(
+        "--detect-stride",
+        type=int,
+        default=None,
+        help="Run detector every Nth frame (default: 3 for live camera to clear 30 FPS, 1 for video)"
     )
     parser.add_argument(
         "--audio",
@@ -214,16 +226,18 @@ def main():
     detector = YOLOWorldDetector(
         model_name=args.model,
         conf_threshold=args.conf,
-        imgsz=640
+        imgsz=args.imgsz,
     )
     detector.set_classes(all_prompts)
 
     # 6. Connect Camera or Offline Video File
+    # Live cameras use 960x540 (exact 2x downscale from GoPro 1080p) so capture/display clears 30 FPS
+    capture_w, capture_h = (1280, 720) if args.video else (960, 540)
     try:
         grabber = FreshFrameGrabber(
             device_index=args.camera,
-            width=1920,
-            height=1080,
+            width=capture_w,
+            height=capture_h,
             video_path=args.video,
         )
     except Exception as e:
@@ -232,8 +246,14 @@ def main():
             print("Tip: Run with '--camera 1' for FaceTime camera or '--video <path>' for offline replay.")
         sys.exit(1)
 
+    detect_stride = args.detect_stride if args.detect_stride is not None else (1 if grabber.is_file else 3)
+    detect_stride = max(1, detect_stride)
+
     print("\n[Main] Starting shopping assistant loop.")
-    print(f"[Main] Sensitivity: conf={args.conf}, confirmation={args.frames} frames, audio={args.audio}")
+    print(
+        f"[Main] Sensitivity: conf={args.conf}, confirmation={args.frames} frames, "
+        f"imgsz={args.imgsz}, detect_stride={detect_stride}, audio={args.audio}"
+    )
     if not args.no_display:
         print("[Main] Display window will open. Press 'q' in the window to exit.\n")
 
@@ -243,11 +263,12 @@ def main():
     frame_idx = 0
     telemetry_events = []
     skip_mode = False
+    last_detections = []
 
     window_name = "AI-Powered Grocery Shopping Assistant (CS 4701)"
     if not args.no_display:
         cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
-        cv2.resizeWindow(window_name, 1280, 720)
+        cv2.resizeWindow(window_name, capture_w, capture_h)
 
     try:
         while True:
@@ -265,31 +286,47 @@ def main():
             fps = instant_fps if frame_idx == 1 else (0.85 * fps + 0.15 * instant_fps)
             prev_time = curr_time
 
-            # Run open-vocabulary visual detection + async packaging OCR
-            detections = detector.detect(frame)
-            if detections:
-                summary_str = ", ".join([f"{d['name']} ({d['confidence']:.2f})" for d in detections])
-                print(f"[Vision] Frame {frame_idx}: {summary_str}", flush=True)
+            run_detect = (detect_stride <= 1) or ((frame_idx - 1) % detect_stride == 0)
+            detections = last_detections
+            newly_spotted = []
 
-            detected_names = [d["name"] for d in detections]
-            if ocr is not None and ocr.enabled:
-                ocr_matches, _ = ocr.submit_and_poll(frame)
-                active_ocr = [
-                    m for m in ocr_matches
-                    if m in tracker.items and not tracker.items[m].found and not tracker.items[m].skipped
-                ]
-                if active_ocr:
-                    for m in active_ocr:
-                        if m not in detected_names:
-                            detected_names.append(m)
-                    print(f"[OCR] Frame {frame_idx}: Label matched {active_ocr}", flush=True)
+            if run_detect:
+                # Run open-vocabulary visual detection + async packaging OCR
+                detections = detector.detect(frame)
+                if detections:
+                    summary_str = ", ".join([f"{d['name']} ({d['confidence']:.2f})" for d in detections])
+                    print(f"[Vision] Frame {frame_idx}: {summary_str}", flush=True)
 
-            # Update temporal voting state & shelf alerts
-            newly_spotted = tracker.update(detected_names)
-            for spotted_name in newly_spotted:
-                spotted_item = tracker.items.get(spotted_name)
-                matched_allergens = spotted_item.allergens if (spotted_item and user_allergens) else []
-                audio.alert_spotted(spotted_name, allergens=matched_allergens)
+                detected_names = [d["name"] for d in detections]
+                if ocr is not None and ocr.enabled:
+                    ocr_matches, ocr_snippet = ocr.submit_and_poll(frame)
+                    active_ocr = [
+                        m for m in ocr_matches
+                        if m in tracker.items and not tracker.items[m].found and not tracker.items[m].skipped
+                    ]
+                    contradictions = (
+                        find_contradicting_words(ocr_snippet, list(tracker.items.keys()))
+                        if (ocr_snippet and not active_ocr)
+                        else []
+                    )
+                    if contradictions and detected_names:
+                        print(f"[OCR] Suppressed visual hits {detected_names} due to label {contradictions}", flush=True)
+                        detections = []
+                        detected_names = []
+                    elif active_ocr:
+                        for m in active_ocr:
+                            if m not in detected_names:
+                                detected_names.append(m)
+                        print(f"[OCR] Frame {frame_idx}: Label matched {active_ocr}", flush=True)
+
+                last_detections = detections
+
+                # Update temporal voting state & shelf alerts
+                newly_spotted = tracker.update(detected_names)
+                for spotted_name in newly_spotted:
+                    spotted_item = tracker.items.get(spotted_name)
+                    matched_allergens = spotted_item.allergens if (spotted_item and user_allergens) else []
+                    audio.alert_spotted(spotted_name, allergens=matched_allergens)
 
             confirmed_this_frame = []
             if not args.no_display:
@@ -330,7 +367,8 @@ def main():
                                 remaining=tracker.get_summary()["remaining"],
                             )
 
-            if args.log_events and (detections or newly_spotted or confirmed_this_frame):
+            log_detections = detections if run_detect else []
+            if args.log_events and (log_detections or newly_spotted or confirmed_this_frame):
                 video_ts = (
                     (frame_idx / grabber.source_fps)
                     if grabber.is_file and grabber.source_fps > 0
@@ -342,7 +380,7 @@ def main():
                     "fps": round(fps, 2),
                     "detections": [
                         {"name": d["name"], "confidence": round(d["confidence"], 4)}
-                        for d in detections
+                        for d in log_detections
                     ],
                     "newly_spotted": newly_spotted,
                     "confirmed": confirmed_this_frame,

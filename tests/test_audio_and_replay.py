@@ -5,6 +5,7 @@ Unit tests for AudioNotifier and offline video file replay.
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 import cv2
 import numpy as np
 
@@ -70,6 +71,36 @@ class TestVideoReplayGrabber(unittest.TestCase):
 
             self.assertEqual(len(frames), 4)
             self.assertEqual(frames[0].shape, (120, 160, 3))
+
+    def test_live_camera_downscales_oversized_frames(self):
+        class DummyCap:
+            def isOpened(self):
+                return True
+
+            def set(self, *_args):
+                return True
+
+            def get(self, prop):
+                if prop == cv2.CAP_PROP_FRAME_WIDTH:
+                    return 1920
+                if prop == cv2.CAP_PROP_FRAME_HEIGHT:
+                    return 1080
+                return 30.0
+
+            def read(self):
+                return True, np.zeros((1080, 1920, 3), dtype=np.uint8)
+
+            def release(self):
+                pass
+
+        with patch("src.camera.cv2.VideoCapture", return_value=DummyCap()):
+            grabber = FreshFrameGrabber(device_index=1, width=960, height=540)
+            ok, frame = grabber.read()
+            grabber.release()
+
+        self.assertTrue(ok)
+        self.assertEqual(frame.shape, (540, 960, 3))
+        self.assertTrue(frame.flags["C_CONTIGUOUS"])
 
 
 if __name__ == "__main__":

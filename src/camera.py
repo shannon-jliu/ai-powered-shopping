@@ -67,7 +67,24 @@ class FreshFrameGrabber:
         """Reads the next frame from the live camera or offline video stream."""
         if not self.cap.isOpened():
             return False, None
-        return self.cap.read()
+        ok, frame = self.cap.read()
+        if (
+            ok
+            and frame is not None
+            and not self.is_file
+            and self.target_width > 0
+            and self.target_height > 0
+        ):
+            h, w = frame.shape[:2]
+            if w == self.target_width * 2 and h == self.target_height * 2:
+                frame = frame[::2, ::2].copy()
+            elif w > self.target_width or h > self.target_height:
+                frame = cv2.resize(
+                    frame,
+                    (self.target_width, self.target_height),
+                    interpolation=cv2.INTER_LINEAR,
+                )
+        return ok, frame
 
     def release(self):
         """Releases the camera hardware."""
